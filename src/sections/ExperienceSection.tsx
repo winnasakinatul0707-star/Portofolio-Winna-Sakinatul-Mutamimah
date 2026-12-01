@@ -1,0 +1,239 @@
+import React, { useState } from 'react';
+import { Check, ImagePlus, Trash2 } from 'lucide-react';
+import { ORGANIZATIONS, WORK_EXPERIENCES, ExperienceItem } from '../data/winnaPortfolioData';
+import { StoredMediaItem } from '../data/mediaStore';
+import { LightboxPayload } from './LightboxModal';
+
+interface ExperienceSectionProps {
+  mediaItems: StoredMediaItem[];
+  isEditMode: boolean;
+  onUploadSlotFiles: (slotKey: string, files: FileList, defaultCaption?: string) => Promise<void>;
+  onDeleteMedia: (id: string) => Promise<void>;
+  onOpenLightbox: (payload: LightboxPayload) => void;
+}
+
+type ExperienceTab = 'all' | 'work' | 'organization';
+
+export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
+  mediaItems,
+  isEditMode,
+  onUploadSlotFiles,
+  onDeleteMedia,
+  onOpenLightbox,
+}) => {
+  const [activeTab, setActiveTab] = useState<ExperienceTab>('all');
+
+  const getSlotMedia = (slotKey: string) => mediaItems.filter((m) => m.slotKey === slotKey);
+
+  const renderItem = (item: ExperienceItem) => {
+    const photos = getSlotMedia(item.slotKey);
+
+    return (
+      <article
+        key={item.id}
+        className="py-8 border-t border-[#E5C7CC] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10"
+      >
+        <div className="lg:col-span-4 space-y-2">
+          <p className="font-mono-tabular text-sm text-[#6B4842]">{item.period}</p>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.01em] text-[#2B1410] leading-snug">
+            {item.organization}
+          </h3>
+          <p className="font-display text-[15px] font-semibold text-[#B81D43]">{item.role}</p>
+          <p className="text-sm text-[#6B4842] leading-relaxed">
+            {item.location} · {item.impactMetric}
+          </p>
+        </div>
+
+        <div className="lg:col-span-8 space-y-5">
+          <ul className="space-y-2.5">
+            {item.highlights.map((bullet) => (
+              <li key={bullet} className="flex items-start gap-2.5 text-[15px] md:text-base text-[#3D241F] leading-relaxed">
+                <Check className="w-4 h-4 text-[#B81D43] shrink-0 mt-1" />
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="rounded-xl border border-[#E5C7CC] bg-[#FDF8F6] p-4 md:p-5 space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="font-display text-sm font-bold text-[#2B1410]">
+                  Dokumentasi Foto Kegiatan
+                </p>
+                <p className="text-sm text-[#6B4842] mt-0.5">
+                  {photos.length > 0
+                    ? `${photos.length} foto kegiatan terlampir`
+                    : item.evidenceLabel}
+                </p>
+              </div>
+
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-sm font-semibold bg-[#2A120E] hover:bg-[#B81D43] text-[#FDF8F6] rounded-md cursor-pointer transition-colors whitespace-nowrap shrink-0">
+                <ImagePlus className="w-4 h-4" />
+                <span>{photos.length > 0 ? 'Tambah Foto Kegiatan' : 'Unggah Foto Kegiatan'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  onChange={async (e) => {
+                    if (e.target.files?.length) {
+                      await onUploadSlotFiles(
+                        item.slotKey,
+                        e.target.files,
+                        `${item.organization} — ${item.role}`
+                      );
+                      e.target.value = '';
+                    }
+                  }}
+                />
+              </label>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {photos.map((photo) => (
+                <div
+                  key={photo.id}
+                  className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-white aspect-[16/10]"
+                >
+                  <img
+                    src={photo.dataUrl}
+                    alt={photo.caption || item.organization}
+                    referrerPolicy="no-referrer"
+                    onClick={() =>
+                      onOpenLightbox({
+                        title: item.organization,
+                        subtitle: `${item.role} · ${item.period}`,
+                        type: 'image',
+                        src: photo.dataUrl,
+                        caption: photo.caption,
+                      })
+                    }
+                    className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onDeleteMedia(photo.id)}
+                    className={`absolute top-1.5 right-1.5 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow transition-opacity ${
+                      isEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                    aria-label="Hapus foto dokumentasi"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+
+              {Array.from({ length: Math.max(1, 4 - photos.length) }).map((_, emptyIdx) => {
+                const slotNumber = photos.length + emptyIdx + 1;
+                return (
+                  <label
+                    key={`empty-${item.id}-${slotNumber}`}
+                    className="aspect-[16/10] rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group"
+                  >
+                    <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
+                    <span className="font-display text-xs font-semibold text-[#2B1410]">
+                      {photos.length >= 4 ? 'Tambah Foto' : `Foto Kegiatan ${slotNumber}`}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={async (e) => {
+                        if (e.target.files?.length) {
+                          await onUploadSlotFiles(
+                            item.slotKey,
+                            e.target.files,
+                            `${item.organization} — ${item.role}`
+                          );
+                          e.target.value = '';
+                        }
+                      }}
+                    />
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  return (
+    <section id="pengalaman" className="py-16 md:py-24 bg-white border-b border-[#E5C7CC]">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1410] text-balance leading-tight">
+              02. Pengalaman &amp;{' '}
+              <em className="font-editorial italic font-semibold text-[#B81D43]">
+                Kepemimpinan
+              </em>
+            </h2>
+          </div>
+
+          <div
+            className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F8E8EC] border border-[#E5C7CC] rounded-lg self-start lg:self-auto"
+            role="tablist"
+            aria-label="Filter pengalaman"
+          >
+            {[
+              { key: 'all' as ExperienceTab, label: 'Semua Rekam Jejak' },
+              { key: 'work' as ExperienceTab, label: 'Pengalaman Kerja' },
+              { key: 'organization' as ExperienceTab, label: 'Organisasi & Sosial' },
+            ].map((tab) => {
+              const active = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`px-3.5 py-2 font-display text-sm font-semibold rounded-md transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-[#2A120E] text-[#FDF8F6]'
+                      : 'text-[#6B4842] hover:text-[#2B1410]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {(activeTab === 'all' || activeTab === 'work') && (
+          <div className="mb-12">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#2B1410]">
+                Pengalaman Mengajar &amp; Praktik Profesional
+              </h3>
+              <span className="font-mono-tabular text-sm text-[#6B4842]">
+                3 Peran Utama
+              </span>
+            </div>
+            <div>{WORK_EXPERIENCES.map(renderItem)}</div>
+          </div>
+        )}
+
+        {(activeTab === 'all' || activeTab === 'organization') && (
+          <div>
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#2B1410]">
+                Kepemimpinan Organisasi &amp; Pengabdian Sosial
+              </h3>
+              <span className="font-mono-tabular text-sm text-[#6B4842]">
+                4 Peran Kepemimpinan
+              </span>
+            </div>
+            <div className="border-b border-[#E5C7CC]">
+              {ORGANIZATIONS.map(renderItem)}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
