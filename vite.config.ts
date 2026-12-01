@@ -5,6 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  base: '/Portofolio-Winna-Sakinatul-Mutamimah/',
   return {
     plugins: [
       react(),
