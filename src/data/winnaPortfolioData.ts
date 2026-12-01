@@ -21,7 +21,7 @@ export interface CaseStudy {
   methodology: string;
   outcomes: string[];
   tools: string[];
-  evidenceLabel: string;
+  photos: string[];
   featured?: boolean;
 }
 
@@ -35,7 +35,7 @@ export interface ExperienceItem {
   location: string;
   impactMetric: string;
   highlights: string[];
-  evidenceLabel: string;
+  photos: string[];
 }
 
 export interface CertificationItem {
@@ -46,6 +46,7 @@ export interface CertificationItem {
   year: string;
   score?: string;
   credentialDetail: string;
+  certificatePhotos: string[];
 }
 
 export interface TrainingItem {
@@ -57,6 +58,7 @@ export interface TrainingItem {
   category: string;
   detail: string;
   certificateSlots?: number;
+  certificatePhotos: string[];
 }
 
 export interface AchievementItem {
@@ -78,8 +80,9 @@ export const PROFILE = {
   email: 'winnasakinatul0707@gmail.com',
   location: 'Margahayu Selatan, Kab. Bandung, Jawa Barat',
   linkedinUrl: 'https://www.linkedin.com/in/winna-sakinatul-mutamimah-19b88a260',
-  cvPdfPath: '/assets/aistudio/CV_WINNA_SAKINATUL_MUTAMIMAH_MAGANGHUB_FIX_043dc474.pdf',
-  siapKerjaImgPath: '/assets/aistudio/screencapture-siapkerja-kemnaker-go-id-app-prohub-profile-2026-12-01-07_04_50_e8b0422f.png',
+  cvPdfPath: 'assets/aistudio/CV_WINNA_SAKINATUL_MUTAMIMAH_MAGANGHUB_FIX_043dc474.pdf',
+  siapKerjaImgPath: 'assets/aistudio/screencapture-siapkerja-kemnaker-go-id-app-prohub-profile-2026-12-01-07_04_50_e8b0422f.png',
+  portraitImgPath: 'images/profil-winna.jpg',
   education: {
     degree: 'S1 Pendidikan Guru Sekolah Dasar (PGSD)',
     university: 'Universitas Pendidikan Indonesia — Kampus Cibiru',
@@ -133,7 +136,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Membuktikan kapabilitas penuh sebagai Instructional Designer dan Design & Development Researcher.',
     ],
     tools: ['Articulate Storyline', 'Design & Development (D&D)', 'Instructional Design', 'Analisis Validasi Ahli'],
-    evidenceLabel: 'Unggah tangkapan layar slide Articulate Storyline, lembar validasi ahli, atau dokumentasi uji coba kelas.',
+    photos: [
+      'images/karya/jepara-1.jpg',
+      'images/karya/jepara-2.jpg',
+      'images/karya/jepara-3.jpg',
+      'images/karya/jepara-4.jpg',
+    ],
     featured: true,
   },
   {
@@ -153,7 +161,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Mengintegrasikan teknologi AI generatif (Google AI Studio) ke dalam desain media pembelajaran preventif.',
     ],
     tools: ['Google AI Studio', 'Instructional Storytelling', 'Penulisan Esai Ilmiah', 'Desain Konsep AI'],
-    evidenceLabel: 'Unggah sertifikat finalis Edudaytrich 2026, poster konsep SafeToon AI, atau cuplikan prototipe.',
+    photos: [
+      'images/karya/safetoon-1.jpg',
+      'images/karya/safetoon-2.jpg',
+      'images/karya/safetoon-3.jpg',
+      'images/karya/safetoon-4.jpg',
+    ],
     featured: true,
   },
   {
@@ -173,7 +186,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Mengasah kepemimpinan tim lintas peran, pengumpulan data lapangan, dan manajemen proyek sosial.',
     ],
     tools: ['Needs Assessment', 'Gamification Design', 'Project Leadership', 'Proposal Simbelmawa'],
-    evidenceLabel: 'Unggah dokumentasi survei mitra SD, cover proposal PKM-PM, atau bukti pengumuman lolos seleksi UPI.',
+    photos: [
+      'images/karya/pkm-1.jpg',
+      'images/karya/pkm-2.jpg',
+      'images/karya/pkm-3.jpg',
+      'images/karya/pkm-4.jpg',
+    ],
   },
   {
     id: 'jurnal-tashdiq',
@@ -192,7 +210,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Membuktikan ketajaman riset, analisis data kualitatif, dan komunikasi tertulis profesional.',
     ],
     tools: ['Riset Kualitatif', 'Instrumen Angket', 'Analisis Sosial', 'Academic Writing'],
-    evidenceLabel: 'Unggah tangkapan layar halaman jurnal Tashdiq, LoA publikasi, atau kutipan artikel.',
+    photos: [
+      'images/karya/tashdiq-1.jpg',
+      'images/karya/tashdiq-2.jpg',
+      'images/karya/tashdiq-3.jpg',
+      'images/karya/tashdiq-4.jpg',
+    ],
   },
 ];
 
@@ -211,7 +234,12 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Menerapkan pendekatan Montessori serta menyesuaikan metode ajar dengan ritme, kebutuhan, dan profil perkembangan tiap peserta didik.',
       'Berkontribusi langsung pada peningkatan keterampilan membaca, menulis, dan berhitung (literasi & numerasi dasar).',
     ],
-    evidenceLabel: 'Unggah foto kegiatan mentoring siswa, media Montessori, atau surat keterangan mengajar.',
+    photos: [
+      'images/pengalaman/bimba-1.jpg',
+      'images/pengalaman/bimba-2.jpg',
+      'images/pengalaman/bimba-3.jpg',
+      'images/pengalaman/bimba-4.jpg',
+    ],
   },
   {
     id: 'sdn-sukamenak-03',
@@ -227,7 +255,12 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Membina persiapan siswa hingga melaju ke kompetisi OSN tingkat Kabupaten serta meraih gelar juara pada beberapa cabang perlombaan FLS2N.',
       'Menata ulang dan merevitalisasi perpustakaan sekolah agar terstruktur dan kembali aktif digunakan sebagai pusat literasi siswa.',
     ],
-    evidenceLabel: 'Unggah foto mengajar di kelas, piala/sertifikat pembinaan OSN & FLS2N, atau foto before-after perpustakaan.',
+    photos: [
+      'images/pengalaman/sukamenak-1.jpg',
+      'images/pengalaman/sukamenak-2.jpg',
+      'images/pengalaman/sukamenak-3.jpg',
+      'images/pengalaman/sukamenak-4.jpg',
+    ],
   },
   {
     id: 'smp-taruna-bakti',
@@ -243,7 +276,12 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Membimbing praktik membaca Al-Qur’an, makharijul huruf, ilmu tajwid, sejarah Islam, fikih, dan akidah akhlak secara interaktif.',
       'Meningkatkan kepercayaan diri dan pemahaman keislaman peserta melalui fasilitasi kelompok yang komunikatif.',
     ],
-    evidenceLabel: 'Unggah foto kegiatan mentoring di SMP Taruna Bakti atau sertifikat mentor Dikara Creative.',
+    photos: [
+      'images/pengalaman/taruna-bakti-1.jpg',
+      'images/pengalaman/taruna-bakti-2.jpg',
+      'images/pengalaman/taruna-bakti-3.jpg',
+      'images/pengalaman/taruna-bakti-4.jpg',
+    ],
   },
 ];
 
@@ -262,7 +300,12 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Merancang kurikulum pelatihan kepemimpinan, penguatan karakter, serta pengembangan kapasitas bagi anggota baru dan pengurus.',
       'Mengoordinasikan tim departemen untuk memastikan target pengembangan kompetensi anggota tercapai tepat sasaran.',
     ],
-    evidenceLabel: 'Unggah foto rapat koordinasi, pelatihan kaderisasi, atau SK kepengurusan.',
+    photos: [
+      'images/organisasi/tutorial-kadep-1.jpg',
+      'images/organisasi/tutorial-kadep-2.jpg',
+      'images/organisasi/tutorial-kadep-3.jpg',
+      'images/organisasi/tutorial-kadep-4.jpg',
+    ],
   },
   {
     id: 'ldk-ukdm',
@@ -278,7 +321,12 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Merancang dan mengeksekusi rangkaian program pengembangan SDM organisasi: Sekolah Mentor, Training of Muslim Revolution (TMR), Upgrading, Lembar Amalan, dan Sharing Voice.',
       'Mendukung pengembangan kompetensi serta diakui sebagai Staff Departemen Kaderisasi Terbaik (Januari 2025).',
     ],
-    evidenceLabel: 'Unggah foto kegiatan Sekolah Mentor, Training of Muslim Revolution (TMR), atau piagam Staff Terbaik.',
+    photos: [
+      'images/organisasi/ldk-ukdm-1.jpg',
+      'images/organisasi/ldk-ukdm-2.jpg',
+      'images/organisasi/ldk-ukdm-3.jpg',
+      'images/organisasi/ldk-ukdm-4.jpg',
+    ],
   },
   {
     id: 'tutorial-pai-bina',
@@ -294,7 +342,12 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Mengelola pendataan peserta, koordinasi dengan pihak eksternal, serta kebutuhan administrasi program pembinaan.',
       'Melaksanakan pemantauan dan evaluasi (M&E) program untuk memastikan kegiatan pembinaan berjalan sesuai tujuan.',
     ],
-    evidenceLabel: 'Unggah foto kegiatan pembinaan calon mentor, rapat koordinasi, atau dokumentasi program.',
+    photos: [
+      'images/organisasi/tutorial-bina-1.jpg',
+      'images/organisasi/tutorial-bina-2.jpg',
+      'images/organisasi/tutorial-bina-3.jpg',
+      'images/organisasi/tutorial-bina-4.jpg',
+    ],
   },
   {
     id: 'gen-salima',
@@ -310,7 +363,12 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Mengoordinasikan persiapan dan pelaksanaan berbagai perlombaan agar kegiatan berjalan terstruktur, interaktif, dan menyenangkan.',
       'Menciptakan suasana kegiatan yang partisipatif sehingga anak-anak merasakan kebersamaan serta antusias mengikuti rangkaian perlombaan.',
     ],
-    evidenceLabel: 'Unggah foto kegiatan Semarak Kemerdekaan bersama adik-adik panti asuhan.',
+    photos: [
+      'images/organisasi/gen-salima-1.jpg',
+      'images/organisasi/gen-salima-2.jpg',
+      'images/organisasi/gen-salima-3.jpg',
+      'images/organisasi/gen-salima-4.jpg',
+    ],
   },
 ];
 
@@ -324,6 +382,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 913',
     credentialDetail:
       'Sertifikasi kompetensi global dalam merancang pengalaman belajar abad ke-21 yang mengintegrasikan teknologi dan kolaborasi.',
+    certificatePhotos: ['images/sertifikasi/mce.jpg'],
   },
   {
     id: 'ic3',
@@ -334,6 +393,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 753',
     credentialDetail:
       'Validasi standar internasional literasi komputer, manajemen informasi digital, produktivitas aplikasi, dan keamanan daring.',
+    certificatePhotos: ['images/sertifikasi/ic3.jpg'],
   },
   {
     id: 'ptesol',
@@ -344,6 +404,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 470',
     credentialDetail:
       'Sertifikasi kemahiran bahasa Inggris akademik dan profesional dari Balai Bahasa Universitas Pendidikan Indonesia.',
+    certificatePhotos: ['images/sertifikasi/ptesol.jpg'],
   },
 ];
 
@@ -382,6 +443,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Metodologi L&D',
     detail:
       'Penyusunan target & penilaian kinerja SDM, Skill Gap Analysis, People Development Plan, mentoring, coaching, serta evaluasi program pelatihan.',
+    certificatePhotos: ['images/pelatihan/epd.jpg'],
   },
   {
     id: 'train-canva',
@@ -392,6 +454,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Desain Media',
     detail:
       'Penguasaan desain visual untuk branding, presentasi, video, whiteboard, dokumen, serta materi pelatihan audio-visual.',
+    certificatePhotos: ['images/pelatihan/canva.jpg'],
   },
   {
     id: 'train-data-analysis',
@@ -402,6 +465,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Analisis Data',
     detail:
       'Pengolahan, interpretasi, dan visualisasi data dasar untuk mendukung evaluasi program dan pengambilan keputusan berbasis bukti.',
+    certificatePhotos: ['images/pelatihan/data-analysis.jpg'],
   },
   {
     id: 'train-ms-word',
@@ -412,6 +476,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Administrasi Dokumen',
     detail:
       'Penyusunan dokumen terstruktur, tata letak profesional, sitasi/referensi otomatis, dan pembuatan laporan kerja standar industri.',
+    certificatePhotos: ['images/pelatihan/ms-word.jpg'],
   },
   {
     id: 'train-ms-excel',
@@ -422,6 +487,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Administrasi & Olah Data',
     detail:
       'Pengelolaan spreadsheet, rumus dasar, fungsi logika, dan pembuatan tabel pelaporan yang rapi serta akurat.',
+    certificatePhotos: ['images/pelatihan/ms-excel.jpg'],
   },
   {
     id: 'train-hp-leadership',
@@ -432,6 +498,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Kepemimpinan',
     detail:
       'Strategi kepemimpinan beretika, komunikasi tim yang efektif, serta pengelolaan tanggung jawab guna mencapai target bersama.',
+    certificatePhotos: ['images/pelatihan/hp-leadership.jpg'],
   },
   {
     id: 'train-ms-21cld',
@@ -442,6 +509,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Training · Desain Pembelajaran Abad 21',
     detail:
       'Perancangan pembelajaran kolaboratif abad ke-21 yang mengintegrasikan konstruksi pengetahuan, pemecahan masalah dunia nyata, komunikasi terampil, serta pemanfaatan TIK.',
+    certificatePhotos: ['images/pelatihan/ms-21cld.jpg'],
   },
   {
     id: 'train-plan-ai',
@@ -452,6 +520,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
     detail:
       'Pemanfaatan kecerdasan buatan untuk inovasi pembelajaran dan produktivitas kerja pada sub kejuruan Teknologi Informasi dan Komunikasi.',
+    certificatePhotos: ['images/pelatihan/plan-ai.jpg'],
   },
   {
     id: 'train-toefl',
@@ -462,6 +531,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Bahasa Inggris',
     detail: 'Penguatan pemahaman bacaan, struktur akademik, dan komunikasi bahasa Inggris profesional.',
     certificateSlots: 2,
+    certificatePhotos: ['images/pelatihan/toefl-1.jpg', 'images/pelatihan/toefl-2.jpg'],
   },
   {
     id: 'train-ms-ai',
@@ -472,6 +542,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'AI & Pedagogi Abad 21',
     detail:
       'Pemanfaatan kecerdasan buatan yang etis dan efektif untuk merancang pembelajaran abad ke-21 dan produktivitas materi ajar.',
+    certificatePhotos: ['images/pelatihan/ms-ai.jpg'],
   },
   {
     id: 'train-hp-website',
@@ -482,6 +553,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Digital & Komunikasi',
     detail:
       'Perancangan struktur konten, pengalaman pengguna, dan indikator kinerja untuk membangun situs web yang komunikatif dan efektif.',
+    certificatePhotos: ['images/pelatihan/hp-website.jpg'],
   },
   {
     id: 'train-jida-cyber',
@@ -492,6 +564,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
     detail:
       'Penguatan kompetensi jaringan komputer (computer network) dan keamanan siber (cybersecurity) pada sub kejuruan Teknologi Informasi dan Komunikasi.',
+    certificatePhotos: ['images/pelatihan/jida-cyber.jpg'],
   },
 ];
 

@@ -17,6 +17,7 @@ import {
   clearAllMedia,
   compressImageFile,
   deleteMediaItem,
+  deleteSlotMedia,
   getAllMedia,
   importMediaBundle,
   replaceSlotSingleMedia,
@@ -25,10 +26,15 @@ import {
 } from './data/mediaStore';
 
 export default function App() {
+  const isProductionBuild = import.meta.env.PROD;
   const [mediaItems, setMediaItems] = useState<StoredMediaItem[]>([]);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [isPublishedPreview, setIsPublishedPreview] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<LightboxPayload | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const canEdit = !isProductionBuild && !isPublishedPreview;
+  const effectiveEditMode = canEdit && isEditMode;
 
   const showToast = (message: string) => {
     setToastMessage(message);
@@ -48,7 +54,19 @@ export default function App() {
 
   const portraitMedia = mediaItems.find((item) => item.slotKey === 'hero_portrait');
 
+  const handleTogglePublishedPreview = () => {
+    if (isProductionBuild) return;
+    setIsPublishedPreview((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsEditMode(false);
+      }
+      return next;
+    });
+  };
+
   const handleUploadPortrait = async (file: File) => {
+    if (!canEdit) return;
     try {
       const dataUrl = await compressImageFile(file, 1400, 0.88);
       await replaceSlotSingleMedia({
@@ -60,9 +78,13 @@ export default function App() {
         uploadedAt: Date.now(),
       });
       await refreshMedia();
-      showToast('Foto profil berhasil dipasang dan disimpan.');
-    } catch {
-      showToast('Gagal memproses foto. Pastikan format gambar valid (JPG/PNG/WEBP).');
+      showToast('Foto profil berhasil dipasang dan disimpan ke proyek.');
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : 'Gagal memproses foto. Pastikan format gambar valid (JPG/PNG/WEBP).'
+      );
     }
   };
 
@@ -71,6 +93,7 @@ export default function App() {
     files: FileList,
     defaultCaption?: string
   ) => {
+    if (!canEdit) return;
     try {
       const fileArray = Array.from(files);
       for (let i = 0; i < fileArray.length; i++) {
@@ -86,9 +109,13 @@ export default function App() {
         });
       }
       await refreshMedia();
-      showToast(`${fileArray.length} foto bukti berhasil diunggah.`);
-    } catch {
-      showToast('Gagal mengunggah beberapa foto. Coba gunakan file JPG/PNG.');
+      showToast(`${fileArray.length} foto berhasil disimpan ke proyek.`);
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : 'Gagal mengunggah beberapa foto. Coba gunakan file JPG/PNG.'
+      );
     }
   };
 
@@ -97,6 +124,7 @@ export default function App() {
     file: File,
     defaultCaption?: string
   ) => {
+    if (!canEdit) return;
     try {
       const dataUrl = await compressImageFile(file, 1600, 0.85);
       await replaceSlotSingleMedia({
@@ -108,16 +136,36 @@ export default function App() {
         uploadedAt: Date.now(),
       });
       await refreshMedia();
-      showToast('Sertifikat pelatihan berhasil diunggah.');
-    } catch {
-      showToast('Gagal mengunggah sertifikat. Coba gunakan file JPG/PNG.');
+      showToast('Sertifikat pelatihan berhasil disimpan ke proyek.');
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : 'Gagal mengunggah sertifikat. Coba gunakan file JPG/PNG.'
+      );
     }
   };
 
   const handleDeleteMedia = async (id: string) => {
-    await deleteMediaItem(id);
-    await refreshMedia();
-    showToast('Foto dihapus dari portofolio.');
+    if (!canEdit) return;
+    try {
+      await deleteMediaItem(id);
+      await refreshMedia();
+      showToast('Foto dihapus dari portofolio.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Gagal menghapus foto.');
+    }
+  };
+
+  const handleDeleteSlotMedia = async (slotKey: string) => {
+    if (!canEdit) return;
+    try {
+      await deleteSlotMedia(slotKey);
+      await refreshMedia();
+      showToast('Foto pada bagian ini telah dihapus. Silakan unggah foto pengganti.');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Gagal menghapus foto.');
+    }
   };
 
   const handleExportBackup = () => {
@@ -134,6 +182,7 @@ export default function App() {
   };
 
   const handleImportBackup = async (file: File) => {
+    if (!canEdit) return;
     try {
       const text = await file.text();
       const parsed = JSON.parse(text) as StoredMediaItem[];
@@ -142,23 +191,28 @@ export default function App() {
       }
       await importMediaBundle(parsed);
       await refreshMedia();
-      showToast('Cadangan foto berhasil dipulihkan.');
+      showToast('Cadangan foto berhasil dipulihkan ke proyek.');
     } catch {
       showToast('File cadangan tidak valid.');
     }
   };
 
   const handleClearAll = async () => {
-    await clearAllMedia();
-    await refreshMedia();
-    showToast('Seluruh foto unggahan telah direset.');
+    if (!canEdit) return;
+    try {
+      await clearAllMedia();
+      await refreshMedia();
+      showToast('Seluruh foto unggahan telah direset.');
+    } catch {
+      showToast('Gagal mereset foto.');
+    }
   };
 
   return (
-    <div className="min-h-screen bg-[#FDF8F6] text-[#2B1410]">
+    <div className="min-h-screen bg-[#FFF7F9] text-[#2B1115]">
       <Navbar />
 
-      {isEditMode && (
+      {effectiveEditMode && (
         <PhotoStudioBanner
           mediaItems={mediaItems}
           onClose={() => setIsEditMode(false)}
@@ -171,8 +225,11 @@ export default function App() {
       <main>
         <HeroSection
           portraitMedia={portraitMedia}
-          isEditMode={isEditMode}
-          onToggleEditMode={() => setIsEditMode((prev) => !prev)}
+          canEdit={canEdit}
+          isEditMode={effectiveEditMode}
+          isPublishedPreview={isPublishedPreview}
+          onTogglePublishedPreview={handleTogglePublishedPreview}
+          onToggleEditMode={() => canEdit && setIsEditMode((prev) => !prev)}
           onUploadPortrait={handleUploadPortrait}
           onDeleteMedia={handleDeleteMedia}
           onOpenLightbox={setLightboxItem}
@@ -180,23 +237,28 @@ export default function App() {
 
         <ProjectsSection
           mediaItems={mediaItems}
-          isEditMode={isEditMode}
+          canEdit={canEdit}
+          isEditMode={effectiveEditMode}
           onUploadSlotFiles={handleUploadSlotFiles}
           onDeleteMedia={handleDeleteMedia}
+          onDeleteSlotMedia={handleDeleteSlotMedia}
           onOpenLightbox={setLightboxItem}
         />
 
         <ExperienceSection
           mediaItems={mediaItems}
-          isEditMode={isEditMode}
+          canEdit={canEdit}
+          isEditMode={effectiveEditMode}
           onUploadSlotFiles={handleUploadSlotFiles}
           onDeleteMedia={handleDeleteMedia}
+          onDeleteSlotMedia={handleDeleteSlotMedia}
           onOpenLightbox={setLightboxItem}
         />
 
         <CredentialsSection
           mediaItems={mediaItems}
-          isEditMode={isEditMode}
+          canEdit={canEdit}
+          isEditMode={effectiveEditMode}
           onUploadSlotFiles={handleUploadSlotFiles}
           onReplaceSlotFile={handleReplaceSlotFile}
           onDeleteMedia={handleDeleteMedia}
@@ -212,7 +274,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 px-5 py-3.5 font-display text-sm font-medium bg-[#2A120E] text-[#FDF8F6] border border-[#F9A8BC]/25 rounded-lg shadow-xl"
+          className="fixed bottom-5 right-5 z-50 px-5 py-3.5 font-display text-sm font-medium bg-[#330D17] text-[#FFF7F9] border border-[#FF9EB7]/35 rounded-lg shadow-xl"
         >
           {toastMessage}
         </div>

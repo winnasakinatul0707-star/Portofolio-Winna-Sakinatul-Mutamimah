@@ -9,9 +9,11 @@ import {
 } from '../data/winnaPortfolioData';
 import { StoredMediaItem } from '../data/mediaStore';
 import { LightboxPayload } from './LightboxModal';
+import { ProtectedImage } from '../components/ProtectedImage';
 
 interface CredentialsSectionProps {
   mediaItems: StoredMediaItem[];
+  canEdit: boolean;
   isEditMode: boolean;
   onUploadSlotFiles: (slotKey: string, files: FileList, defaultCaption?: string) => Promise<void>;
   onReplaceSlotFile: (slotKey: string, file: File, defaultCaption?: string) => Promise<void>;
@@ -21,7 +23,8 @@ interface CredentialsSectionProps {
 
 export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
   mediaItems,
-  isEditMode,
+  canEdit,
+  isEditMode: _isEditMode,
   onUploadSlotFiles,
   onReplaceSlotFile,
   onDeleteMedia,
@@ -31,13 +34,13 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
   const uploadedTrainingCount = TRAININGS.filter((t) => getSlotMedia(t.slotKey).length > 0).length;
 
   return (
-    <section id="sertifikasi" className="py-16 md:py-24 border-b border-[#E5C7CC]">
+    <section id="sertifikasi" className="py-16 md:py-24 border-b border-[#F2C6D2] bg-[#FFF7F9]">
       <div className="max-w-[1200px] mx-auto px-6 space-y-16">
         <div>
           <div className="max-w-2xl mb-10">
-            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1410] text-balance leading-tight">
+            <h2 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115] text-balance leading-tight">
               03. Sertifikasi, Pelatihan &amp;{' '}
-              <em className="font-editorial italic font-semibold text-[#B81D43]">
+              <em className="font-editorial italic font-semibold text-[#D42252]">
                 Pencapaian
               </em>
             </h2>
@@ -50,140 +53,146 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
               return (
                 <div
                   key={cert.id}
-                  className="bg-white border border-[#E5C7CC] rounded-2xl p-6 flex flex-col justify-between hover:border-[#BA7A88] transition-colors"
+                  className="bg-white border border-[#F2C6D2] border-t-4 border-t-[#C81E4B] rounded-2xl p-6 flex flex-col justify-between hover:border-[#D42252] shadow-[0_8px_24px_-16px_rgba(200,30,75,0.2)] transition-all"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="font-display text-sm text-[#6B4842]">
+                      <span className="font-display text-sm text-[#6B3B45]">
                         {cert.issuer} · <span className="font-mono-tabular">{cert.year}</span>
                       </span>
                       {cert.score && (
-                        <span className="font-mono-tabular text-sm font-semibold text-[#B81D43]">
+                        <span className="font-mono-tabular text-xs font-semibold text-[#B81440] bg-[#FDE8EE] border border-[#F4B6C7] px-2.5 py-0.5 rounded-md">
                           {cert.score}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="font-display text-2xl font-bold tracking-[-0.01em] text-[#2B1410] leading-snug mb-3">
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.01em] text-[#2B1115] leading-snug mb-3">
                       {cert.name}
                     </h3>
 
-                    <p className="text-[15px] text-[#3D241F] leading-relaxed">
+                    <p className="text-[15px] text-[#3B1F25] leading-relaxed">
                       {cert.credentialDetail}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[#F1DADF] space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B4842]">
-                        {certPhotos.length > 0
-                          ? `Sertifikat (${certPhotos.length})`
-                          : 'Sertifikat'}
-                      </span>
-                      <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#B81D43] hover:text-[#2B1410] cursor-pointer whitespace-nowrap">
-                        <ImagePlus className="w-3.5 h-3.5" />
-                        <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          className="hidden"
-                          onChange={async (e) => {
-                            if (e.target.files?.length) {
-                              await onUploadSlotFiles(cert.slotKey, e.target.files, cert.name);
-                              e.target.value = '';
-                            }
-                          }}
-                        />
-                      </label>
-                    </div>
-
-                    {certPhotos.length > 0 ? (
-                      <div
-                        className={`grid gap-2.5 ${
-                          certPhotos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
-                        }`}
-                      >
-                        {certPhotos.map((photo, idx) => (
-                          <div
-                            key={photo.id}
-                            className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]"
-                          >
-                            <img
-                              src={photo.dataUrl}
-                              alt={`Sertifikat ${cert.name} ${idx + 1}`}
-                              referrerPolicy="no-referrer"
-                              onClick={() =>
-                                onOpenLightbox({
-                                  title: cert.name,
-                                  subtitle: `${cert.issuer} · ${cert.score || cert.year}`,
-                                  type: 'image',
-                                  src: photo.dataUrl,
-                                })
-                              }
-                              className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]"
+                  {(canEdit || certPhotos.length > 0) && (
+                    <div className="mt-5 pt-4 border-t border-[#F7DCE4] space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B3B45]">
+                          {certPhotos.length > 0
+                            ? `Sertifikat (${certPhotos.length})`
+                            : 'Sertifikat'}
+                        </span>
+                        {canEdit && (
+                          <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#C81E4B] hover:text-[#2B1115] cursor-pointer whitespace-nowrap">
+                            <ImagePlus className="w-3.5 h-3.5" />
+                            <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              onChange={async (e) => {
+                                if (e.target.files?.length) {
+                                  await onUploadSlotFiles(cert.slotKey, e.target.files, cert.name);
+                                  e.target.value = '';
+                                }
+                              }}
                             />
-                            <button
-                              type="button"
-                              onClick={() => onDeleteMedia(photo.id)}
-                              className={`absolute top-1.5 right-1.5 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow transition-opacity ${
-                                isEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                              }`}
-                              aria-label="Hapus gambar sertifikat"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))}
+                          </label>
+                        )}
                       </div>
-                    ) : (
-                      <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
-                        <ImagePlus className="w-6 h-6 text-[#B81D43] mb-1.5 group-hover:scale-110 transition-transform" />
-                        <span className="font-display text-sm font-semibold text-[#2B1410]">
-                          Unggah Gambar Sertifikat
-                        </span>
-                        <span className="text-xs text-[#6B4842] mt-0.5">
-                          Klik untuk memilih 1 atau beberapa gambar
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          className="hidden"
-                          onChange={async (e) => {
-                            if (e.target.files?.length) {
-                              await onUploadSlotFiles(cert.slotKey, e.target.files, cert.name);
-                              e.target.value = '';
-                            }
-                          }}
-                        />
-                      </label>
-                    )}
-                  </div>
+
+                      {certPhotos.length > 0 ? (
+                        <div
+                          className={`grid gap-2.5 ${
+                            certPhotos.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                          }`}
+                        >
+                          {certPhotos.map((photo, idx) => (
+                            <div
+                              key={photo.id}
+                              className="relative group rounded-xl overflow-hidden border border-[#F2C6D2] bg-[#FFF7F9] aspect-[16/10]"
+                            >
+                              <ProtectedImage
+                                src={photo.dataUrl}
+                                alt={`Sertifikat ${cert.name} ${idx + 1}`}
+                                clickable
+                                onClick={() =>
+                                  onOpenLightbox({
+                                    title: cert.name,
+                                    subtitle: `${cert.issuer} · ${cert.score || cert.year}`,
+                                    type: 'image',
+                                    src: photo.dataUrl,
+                                  })
+                                }
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                              {canEdit && (
+                                <button
+                                  type="button"
+                                  onClick={() => onDeleteMedia(photo.id)}
+                                  className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#C81E4B] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
+                                  aria-label="Hapus gambar sertifikat"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        canEdit && (
+                          <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#D98299] bg-[#FDE8EE]/75 hover:bg-[#FDE8EE] hover:border-[#C81E4B] p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
+                            <ImagePlus className="w-6 h-6 text-[#C81E4B] mb-1.5 group-hover:scale-110 transition-transform" />
+                            <span className="font-display text-sm font-semibold text-[#2B1115]">
+                              Unggah Gambar Sertifikat
+                            </span>
+                            <span className="text-xs text-[#6B3B45] mt-0.5">
+                              Klik untuk memilih 1 atau beberapa gambar
+                            </span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              onChange={async (e) => {
+                                if (e.target.files?.length) {
+                                  await onUploadSlotFiles(cert.slotKey, e.target.files, cert.name);
+                                  e.target.value = '';
+                                }
+                              }}
+                            />
+                          </label>
+                        )
+                      )}
+                    </div>
+                  )}
                 </div>
               );
             })}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-[#E5C7CC]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-[#F2C6D2]">
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1410] mb-2">
-                <em className="font-editorial italic font-semibold text-[#B81D43]">Edu</em>cation &amp; Akademik
+              <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115] mb-2">
+                <em className="font-editorial italic font-semibold text-[#D42252]">Edu</em>cation &amp; Akademik
               </h3>
-              <p className="text-sm font-mono-tabular text-[#6B4842] mb-4">
+              <p className="text-sm font-mono-tabular text-[#6B3B45] mb-4">
                 {PROFILE.education.period}
               </p>
-              <div className="bg-[#2A120E] text-[#FDF8F6] border border-[#4A231C] rounded-2xl p-6 space-y-3">
+              <div className="bg-gradient-to-br from-[#9E1437] via-[#6F0F28] to-[#2A0B12] text-[#FFF7F9] border border-[#F47294]/30 rounded-2xl p-6 space-y-3 shadow-[0_16px_36px_-18px_rgba(158,20,55,0.45)]">
                 <p className="font-display text-lg font-bold text-white">
                   {PROFILE.education.degree}
                 </p>
-                <p className="text-[15px] text-[#FCE7EC]">{PROFILE.education.university}</p>
-                <p className="font-mono-tabular text-[15px] font-semibold text-[#F9A8BC]">
+                <p className="text-[15px] text-[#FFE4EC]">{PROFILE.education.university}</p>
+                <p className="font-mono-tabular text-[15px] font-semibold text-[#FFB3C6]">
                   IPK {PROFILE.education.gpa} — {PROFILE.education.honors}
                 </p>
-                <p className="pt-3 border-t border-white/15 text-sm md:text-[15px] text-[#FCE7EC] leading-relaxed">
+                <p className="pt-3 border-t border-white/15 text-sm md:text-[15px] text-[#FFE4EC] leading-relaxed">
                   <strong className="font-semibold text-white">Tugas Akhir: </strong>
                   {PROFILE.education.thesis}
                 </p>
@@ -193,16 +202,16 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
             <div className="space-y-6">
               {CAPABILITY_PILLARS.map((pillar) => (
                 <div key={pillar.title}>
-                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#2B1410] mb-3">
+                  <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#9E1437] mb-3">
                     {pillar.title}
                   </h4>
-                  <ul className="divide-y divide-[#E5C7CC] border-y border-[#E5C7CC]">
+                  <ul className="divide-y divide-[#F2C6D2] border-y border-[#F2C6D2] bg-white/75 rounded-lg px-3">
                     {pillar.items.map((skill) => (
                       <li
                         key={skill}
-                        className="py-2.5 flex items-center gap-2.5 text-[15px] text-[#2B1410]"
+                        className="py-2.5 flex items-center gap-2.5 text-[15px] text-[#2B1115]"
                       >
-                        <Check className="w-4 h-4 text-[#B81D43] shrink-0" />
+                        <Check className="w-4 h-4 text-[#D42252] shrink-0" />
                         <span>{skill}</span>
                       </li>
                     ))}
@@ -214,215 +223,224 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
 
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1410]">
+              <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115]">
                 Pelatihan Kompetensi
               </h3>
-              <span className="font-mono-tabular text-sm text-[#B81D43] font-semibold">
-                {uploadedTrainingCount}/{TRAININGS.length} Sertifikat Terlampir
-              </span>
+              {(canEdit || uploadedTrainingCount > 0) && (
+                <span className="font-mono-tabular text-xs text-[#B81440] font-semibold bg-[#FDE8EE] border border-[#F4B6C7] px-3 py-1 rounded-md">
+                  {uploadedTrainingCount}/{TRAININGS.length} Sertifikat Terlampir
+                </span>
+              )}
             </div>
 
-            <div className="bg-white border border-[#E5C7CC] rounded-2xl divide-y divide-[#E5C7CC]">
+            <div className="bg-white border border-[#F2C6D2] rounded-2xl divide-y divide-[#F2C6D2] shadow-[0_8px_24px_-16px_rgba(200,30,75,0.18)]">
               {TRAININGS.map((training) => {
                 const certPhotos = getSlotMedia(training.slotKey);
                 const maxSlots = training.certificateSlots ?? 1;
                 const certPhoto = certPhotos[0];
+                const showCertColumn = canEdit || certPhotos.length > 0;
 
                 return (
                   <div
                     key={training.id}
-                    className="p-5 md:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center"
+                    className="p-5 md:p-6 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center hover:bg-[#FFF9FA] transition-colors"
                   >
-                    <div className="sm:col-span-7 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-display text-sm text-[#6B4842]">
-                        <span className="font-semibold text-[#B81D43]">
+                    <div className={`${showCertColumn ? 'sm:col-span-7' : 'sm:col-span-12'} space-y-2`}>
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-display text-sm text-[#6B3B45]">
+                        <span className="font-semibold text-[#C81E4B]">
                           {training.provider} · {training.category}
                         </span>
                         <span className="font-mono-tabular">{training.year}</span>
                       </div>
 
-                      <h4 className="font-display text-[18px] font-bold text-[#2B1410] leading-snug">
+                      <h4 className="font-display text-[18px] font-bold text-[#2B1115] leading-snug">
                         {training.title}
                       </h4>
 
-                      <p className="text-[15px] text-[#3D241F] leading-relaxed">
+                      <p className="text-[15px] text-[#3B1F25] leading-relaxed">
                         {training.detail}
                       </p>
                     </div>
 
-                    <div className="sm:col-span-5 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B4842]">
-                          {maxSlots > 1
-                            ? `Sertifikat Pelatihan (${certPhotos.length}/${maxSlots})`
-                            : 'Sertifikat Pelatihan'}
-                        </span>
-                        {maxSlots === 1 ? (
-                          <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#B81D43] hover:text-[#2B1410] cursor-pointer whitespace-nowrap">
-                            <ImagePlus className="w-3.5 h-3.5" />
-                            <span>{certPhoto ? 'Ganti' : 'Unggah'}</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              className="hidden"
-                              onChange={async (e) => {
-                                const file = e.target.files?.[0];
-                                if (file) {
-                                  await onReplaceSlotFile(
-                                    training.slotKey,
-                                    file,
-                                    `Sertifikat ${training.title} — ${training.provider}`
-                                  );
-                                  e.target.value = '';
-                                }
-                              }}
-                            />
-                          </label>
-                        ) : (
-                          <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#B81D43] hover:text-[#2B1410] cursor-pointer whitespace-nowrap">
-                            <ImagePlus className="w-3.5 h-3.5" />
-                            <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              multiple
-                              className="hidden"
-                              onChange={async (e) => {
-                                if (e.target.files?.length) {
-                                  await onUploadSlotFiles(
-                                    training.slotKey,
-                                    e.target.files,
-                                    `Sertifikat ${training.title} — ${training.provider}`
-                                  );
-                                  e.target.value = '';
-                                }
-                              }}
-                            />
-                          </label>
-                        )}
-                      </div>
+                    {showCertColumn && (
+                      <div className="sm:col-span-5 space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B3B45]">
+                            {maxSlots > 1
+                              ? `Sertifikat Pelatihan (${certPhotos.length}/${maxSlots})`
+                              : 'Sertifikat Pelatihan'}
+                          </span>
+                          {canEdit &&
+                            (maxSlots === 1 ? (
+                              <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#C81E4B] hover:text-[#2B1115] cursor-pointer whitespace-nowrap">
+                                <ImagePlus className="w-3.5 h-3.5" />
+                                <span>{certPhoto ? 'Ganti' : 'Unggah'}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={async (e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) {
+                                      await onReplaceSlotFile(
+                                        training.slotKey,
+                                        file,
+                                        `Sertifikat ${training.title} — ${training.provider}`
+                                      );
+                                      e.target.value = '';
+                                    }
+                                  }}
+                                />
+                              </label>
+                            ) : (
+                              <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#B81D43] hover:text-[#2B1410] cursor-pointer whitespace-nowrap">
+                                <ImagePlus className="w-3.5 h-3.5" />
+                                <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  multiple
+                                  className="hidden"
+                                  onChange={async (e) => {
+                                    if (e.target.files?.length) {
+                                      await onUploadSlotFiles(
+                                        training.slotKey,
+                                        e.target.files,
+                                        `Sertifikat ${training.title} — ${training.provider}`
+                                      );
+                                      e.target.value = '';
+                                    }
+                                  }}
+                                />
+                              </label>
+                            ))}
+                        </div>
 
-                      {maxSlots === 1 ? (
-                        certPhoto ? (
-                          <div className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]">
-                            <img
-                              src={certPhoto.dataUrl}
-                              alt={`Sertifikat ${training.title}`}
-                              referrerPolicy="no-referrer"
-                              onClick={() =>
-                                onOpenLightbox({
-                                  title: training.title,
-                                  subtitle: `${training.provider} · Sertifikat Pelatihan ${training.year}`,
-                                  type: 'image',
-                                  src: certPhoto.dataUrl,
-                                })
-                              }
-                              className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => onDeleteMedia(certPhoto.id)}
-                              className={`absolute top-1.5 right-1.5 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow transition-opacity ${
-                                isEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                              }`}
-                              aria-label="Hapus sertifikat pelatihan"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ) : (
-                          <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
-                            <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
-                            <span className="font-display text-xs font-semibold text-[#2B1410]">
-                              Unggah Sertifikat
-                            </span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              className="hidden"
-                              onChange={async (e) => {
-                                const file = e.target.files?.[0];
-                                if (file) {
-                                  await onReplaceSlotFile(
-                                    training.slotKey,
-                                    file,
-                                    `Sertifikat ${training.title} — ${training.provider}`
-                                  );
-                                  e.target.value = '';
-                                }
-                              }}
-                            />
-                          </label>
-                        )
-                      ) : (
-                        <div className="grid grid-cols-2 gap-2.5">
-                          {certPhotos.slice(0, maxSlots).map((photo, idx) => (
-                            <div
-                              key={photo.id}
-                              className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]"
-                            >
-                              <img
-                                src={photo.dataUrl}
-                                alt={`Sertifikat ${training.title} ${idx + 1}`}
-                                referrerPolicy="no-referrer"
+                        {maxSlots === 1 ? (
+                          certPhoto ? (
+                            <div className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]">
+                              <ProtectedImage
+                                src={certPhoto.dataUrl}
+                                alt={`Sertifikat ${training.title}`}
+                                clickable
                                 onClick={() =>
                                   onOpenLightbox({
                                     title: training.title,
-                                    subtitle: `${training.provider} · Sertifikat #${idx + 1}`,
+                                    subtitle: `${training.provider} · Sertifikat Pelatihan ${training.year}`,
                                     type: 'image',
-                                    src: photo.dataUrl,
+                                    src: certPhoto.dataUrl,
                                   })
                                 }
-                                className="w-full h-full object-cover cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.03]"
+                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                               />
-                              <button
-                                type="button"
-                                onClick={() => onDeleteMedia(photo.id)}
-                                className={`absolute top-1.5 right-1.5 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow transition-opacity ${
-                                  isEditMode ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                                }`}
-                                aria-label="Hapus sertifikat pelatihan"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          ))}
-
-                          {Array.from({ length: Math.max(0, maxSlots - certPhotos.length) }).map(
-                            (_, emptyIdx) => {
-                              const slotNumber = certPhotos.length + emptyIdx + 1;
-                              return (
-                                <label
-                                  key={`empty-${training.id}-${slotNumber}`}
-                                  className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group"
+                              {canEdit && (
+                                <button
+                                  type="button"
+                                  onClick={() => onDeleteMedia(certPhoto.id)}
+                                  className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
+                                  aria-label="Hapus sertifikat pelatihan"
                                 >
-                                  <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
-                                  <span className="font-display text-xs font-semibold text-[#2B1410]">
-                                    Sertifikat {slotNumber}
-                                  </span>
-                                  <input
-                                    type="file"
-                                    accept="image/*"
-                                    multiple
-                                    className="hidden"
-                                    onChange={async (e) => {
-                                      if (e.target.files?.length) {
-                                        await onUploadSlotFiles(
-                                          training.slotKey,
-                                          e.target.files,
-                                          `Sertifikat ${training.title} — ${training.provider}`
-                                        );
-                                        e.target.value = '';
-                                      }
-                                    }}
-                                  />
-                                </label>
-                              );
-                            }
-                          )}
-                        </div>
-                      )}
-                    </div>
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          ) : (
+                            canEdit && (
+                              <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
+                                <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
+                                <span className="font-display text-xs font-semibold text-[#2B1410]">
+                                  Unggah Sertifikat
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={async (e) => {
+                                    const file = e.target.files?.[0];
+                                    if (file) {
+                                      await onReplaceSlotFile(
+                                        training.slotKey,
+                                        file,
+                                        `Sertifikat ${training.title} — ${training.provider}`
+                                      );
+                                      e.target.value = '';
+                                    }
+                                  }}
+                                />
+                              </label>
+                            )
+                          )
+                        ) : (
+                          <div className="grid grid-cols-2 gap-2.5">
+                            {certPhotos.slice(0, maxSlots).map((photo, idx) => (
+                              <div
+                                key={photo.id}
+                                className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]"
+                              >
+                                <ProtectedImage
+                                  src={photo.dataUrl}
+                                  alt={`Sertifikat ${training.title} ${idx + 1}`}
+                                  clickable
+                                  onClick={() =>
+                                    onOpenLightbox({
+                                      title: training.title,
+                                      subtitle: `${training.provider} · Sertifikat #${idx + 1}`,
+                                      type: 'image',
+                                      src: photo.dataUrl,
+                                    })
+                                  }
+                                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                />
+                                {canEdit && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onDeleteMedia(photo.id)}
+                                    className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
+                                    aria-label="Hapus sertifikat pelatihan"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                              </div>
+                            ))}
+
+                            {canEdit &&
+                              Array.from({ length: Math.max(0, maxSlots - certPhotos.length) }).map(
+                                (_, emptyIdx) => {
+                                  const slotNumber = certPhotos.length + emptyIdx + 1;
+                                  return (
+                                    <label
+                                      key={`empty-${training.id}-${slotNumber}`}
+                                      className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-2.5 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group"
+                                    >
+                                      <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
+                                      <span className="font-display text-xs font-semibold text-[#2B1410]">
+                                        Sertifikat {slotNumber}
+                                      </span>
+                                      <input
+                                        type="file"
+                                        accept="image/*"
+                                        multiple
+                                        className="hidden"
+                                        onChange={async (e) => {
+                                          if (e.target.files?.length) {
+                                            await onUploadSlotFiles(
+                                              training.slotKey,
+                                              e.target.files,
+                                              `Sertifikat ${training.title} — ${training.provider}`
+                                            );
+                                            e.target.value = '';
+                                          }
+                                        }}
+                                      />
+                                    </label>
+                                  );
+                                }
+                              )}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -430,15 +448,15 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           </div>
         </div>
 
-        <div className="pt-10 border-t border-[#E5C7CC]">
+        <div className="pt-10 border-t border-[#F2C6D2]">
           <div className="max-w-2xl mb-8">
-            <h3 className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#2B1410]">
+            <h3 className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#2B1115]">
               Pencapaian &amp;{' '}
-              <em className="font-editorial italic font-semibold text-[#B81D43]">
+              <em className="font-editorial italic font-semibold text-[#D42252]">
                 Prestasi
               </em>
             </h3>
-            <p className="text-[15px] text-[#6B4842] mt-2 leading-relaxed">
+            <p className="text-[15px] text-[#6B3B45] mt-2 leading-relaxed">
               Rekam jejak pencapaian akademik, publikasi ilmiah, serta penghargaan kepemimpinan organisasi dan kompetisi nasional.
             </p>
           </div>
@@ -447,23 +465,23 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
             {ACHIEVEMENTS.map((achievement, index) => (
               <div
                 key={achievement.id}
-                className="bg-white border border-[#E5C7CC] rounded-2xl p-6 md:p-7 flex flex-col justify-between hover:border-[#B81D43] transition-colors"
+                className="bg-white border border-[#F2C6D2] border-l-4 border-l-[#C81E4B] rounded-2xl p-6 md:p-7 flex flex-col justify-between hover:border-[#D42252] shadow-[0_8px_24px_-16px_rgba(200,30,75,0.18)] transition-all"
               >
                 <div className="flex items-start justify-between gap-4 mb-4">
-                  <div className="inline-flex items-center gap-2 font-mono-tabular text-sm font-semibold text-[#B81D43]">
+                  <div className="inline-flex items-center gap-2 font-mono-tabular text-sm font-semibold text-[#C81E4B]">
                     <Award className="w-4 h-4 shrink-0" />
                     <span>0{index + 1}.</span>
                   </div>
-                  <span className="font-mono-tabular text-sm font-semibold text-[#2B1410]">
+                  <span className="font-mono-tabular text-sm font-semibold text-[#2B1115]">
                     {achievement.year}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="font-display text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#2B1410] leading-snug mb-2">
+                  <h4 className="font-display text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#2B1115] leading-snug mb-2">
                     {achievement.title}
                   </h4>
-                  <p className="text-[15px] text-[#6B4842] leading-relaxed">
+                  <p className="text-[15px] text-[#6B3B45] leading-relaxed">
                     {achievement.organizer}
                   </p>
                 </div>

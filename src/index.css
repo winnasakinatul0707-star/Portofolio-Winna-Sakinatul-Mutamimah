@@ -10,8 +10,8 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    color: #2B1410;
-    background-color: #FDF8F6;
+    color: #2B1115;
+    background-color: #FFF7F9;
   }
 
   h1, h2, .font-display {
@@ -49,6 +49,14 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+img,
+.protected-media {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

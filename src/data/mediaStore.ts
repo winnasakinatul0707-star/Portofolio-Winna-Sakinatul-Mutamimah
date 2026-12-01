@@ -1,3 +1,5 @@
+import { PUBLISHED_MEDIA } from './publishedMedia';
+
 export interface StoredMediaItem {
   id: string;
   slotKey: string;
@@ -11,10 +13,10 @@ const DB_NAME = 'winna_portfolio_media_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'media_items';
 
-function openDatabase(): Promise<IDBDatabase> {
+function openLegacyIndexedDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !window.indexedDB) {
-      reject(new Error('IndexedDB tidak tersedia di browser ini.'));
+      reject(new Error('IndexedDB tidak tersedia.'));
       return;
     }
     const request = window.indexedDB.open(DB_NAME, DB_VERSION);
@@ -30,87 +32,144 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
-export async function getAllMedia(): Promise<StoredMediaItem[]> {
+async function readLegacyIndexedDb(): Promise<StoredMediaItem[]> {
   try {
-    const db = await openDatabase();
-    return new Promise((resolve, reject) => {
+    const db = await openLegacyIndexedDb();
+    return await new Promise((resolve) => {
       const tx = db.transaction(STORE_NAME, 'readonly');
       const store = tx.objectStore(STORE_NAME);
       const req = store.getAll();
-      req.onsuccess = () => {
-        const items = (req.result as StoredMediaItem[]) || [];
-        items.sort((a, b) => a.uploadedAt - b.uploadedAt);
-        resolve(items);
-      };
-      req.onerror = () => reject(req.error);
+      req.onsuccess = () => resolve((req.result as StoredMediaItem[]) || []);
+      req.onerror = () => resolve([]);
     });
   } catch {
     return [];
   }
 }
 
+async function clearLegacyIndexedDb(): Promise<void> {
+  try {
+    const db = await openLegacyIndexedDb();
+    await new Promise<void>((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.clear();
+      req.onsuccess = () => resolve();
+      req.onerror = () => resolve();
+    });
+  } catch {
+    // ignore
+  }
+}
+
+let legacySynced = false;
+
+export async function getAllMedia(): Promise<StoredMediaItem[]> {
+  // In published production build, always serve baked static media manifest (read-only).
+  if (import.meta.env.PROD) {
+    return [...PUBLISHED_MEDIA].sort((a, b) => a.uploadedAt - b.uploadedAt);
+  }
+
+  try {
+    const res = await fetch('/api/media');
+    if (!res.ok) throw new Error('Gagal memuat daftar foto.');
+    let items = (await res.json()) as StoredMediaItem[];
+
+    // Migrate any pre-existing browser-local IndexedDB uploads into project files once
+    if (!legacySynced) {
+      legacySynced = true;
+      const legacy = await readLegacyIndexedDb();
+      if (legacy.length > 0) {
+        const existingIds = new Set(items.map((i) => i.id));
+        let migratedAny = false;
+        for (const item of legacy) {
+          if (!existingIds.has(item.id) && item.dataUrl?.startsWith('data:image/')) {
+            const postRes = await fetch('/api/media', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(item),
+            });
+            if (postRes.ok) migratedAny = true;
+          }
+        }
+        await clearLegacyIndexedDb();
+        if (migratedAny) {
+          const refreshed = await fetch('/api/media');
+          if (refreshed.ok) {
+            items = (await refreshed.json()) as StoredMediaItem[];
+          }
+        }
+      }
+    }
+
+    items.sort((a, b) => a.uploadedAt - b.uploadedAt);
+    return items;
+  } catch {
+    return [...PUBLISHED_MEDIA].sort((a, b) => a.uploadedAt - b.uploadedAt);
+  }
+}
+
 export async function saveMediaItem(item: StoredMediaItem): Promise<void> {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.put(item);
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
+  if (import.meta.env.PROD) return;
+  const res = await fetch('/api/media', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(item),
   });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || 'Gagal menyimpan foto ke server.');
+  }
 }
 
 export async function deleteMediaItem(id: string): Promise<void> {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.delete(id);
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
+  if (import.meta.env.PROD) return;
+  const res = await fetch(`/api/media/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   });
+  if (!res.ok) {
+    throw new Error('Gagal menghapus foto.');
+  }
+}
+
+export async function deleteSlotMedia(slotKey: string): Promise<void> {
+  if (import.meta.env.PROD) return;
+  const res = await fetch(`/api/media/slot/${encodeURIComponent(slotKey)}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    throw new Error('Gagal menghapus foto pada slot ini.');
+  }
 }
 
 export async function replaceSlotSingleMedia(item: StoredMediaItem): Promise<void> {
-  const all = await getAllMedia();
-  const existingForSlot = all.filter((m) => m.slotKey === item.slotKey);
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    for (const old of existingForSlot) {
-      store.delete(old.id);
-    }
-    store.put(item);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+  if (import.meta.env.PROD) return;
+  const res = await fetch('/api/media/replace', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(item),
   });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || 'Gagal mengganti foto.');
+  }
 }
 
 export async function clearAllMedia(): Promise<void> {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.clear();
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
-  });
+  if (import.meta.env.PROD) return;
+  const res = await fetch('/api/media', { method: 'DELETE' });
+  if (!res.ok) {
+    throw new Error('Gagal mereset foto.');
+  }
 }
 
 export async function importMediaBundle(items: StoredMediaItem[]): Promise<void> {
-  const db = await openDatabase();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    for (const item of items) {
-      if (item.id && item.slotKey && item.dataUrl) {
-        store.put(item);
-      }
+  if (import.meta.env.PROD) return;
+  for (const item of items) {
+    if (item.id && item.slotKey && item.dataUrl?.startsWith('data:image/')) {
+      await saveMediaItem(item);
     }
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-  });
+  }
 }
 
 export function compressImageFile(file: File, maxDimension = 1600, quality = 0.86): Promise<string> {

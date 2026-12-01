@@ -20,14 +20,14 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
   const importInputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="bg-[#2A120E] text-[#FDF8F6] border-b border-white/15">
+    <div className="bg-gradient-to-r from-[#471020] via-[#330D17] to-[#471020] text-[#FFF7F9] border-b border-[#FF9EB7]/25">
       <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="font-display text-sm font-semibold text-[#F9A8BC]">
-            Mode Kelola &amp; Unggah Foto Aktif ({mediaItems.length} foto tersimpan di browser ini)
+          <p className="font-display text-sm font-semibold text-[#FF9EB7]">
+            Mode Studio &amp; Unggah Foto ({mediaItems.length} foto siap ikut ter-deploy)
           </p>
-          <p className="text-sm text-[#FCE7EC] mt-0.5 leading-relaxed">
-            Klik tombol unggah di foto profil, kotak dokumentasi karya, pengalaman kerja &amp; organisasi, pelatihan, atau sertifikat. Semua foto tersimpan otomatis di perangkat Anda.
+          <p className="text-sm text-[#FFE4EC] mt-0.5 leading-relaxed">
+            Semua foto yang Anda unggah di sini otomatis disimpan ke proyek agar ikut terbawa saat website di-publish. Setelah di-publish, seluruh tombol edit dikunci dan pengunjung tidak dapat mengunduh foto.
           </p>
         </div>
 
