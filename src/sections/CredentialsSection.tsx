@@ -2,9 +2,11 @@ import React from 'react';
 import { Award, Check, ImagePlus, Trash2 } from 'lucide-react';
 import {
   ACHIEVEMENTS,
+  CAPABILITY_ITEM_LOGOS,
   CAPABILITY_PILLARS,
   CERTIFICATIONS,
   PROFILE,
+  SOFTWARE_SKILLS,
   TRAININGS,
 } from '../data/winnaPortfolioData';
 import { StoredMediaItem } from '../data/mediaStore';
@@ -206,18 +208,69 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                     {pillar.title}
                   </h4>
                   <ul className="divide-y divide-[#F2C6D2] border-y border-[#F2C6D2] bg-white/75 rounded-lg px-3">
-                    {pillar.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="py-2.5 flex items-center gap-2.5 text-[15px] text-[#2B1115]"
-                      >
-                        <Check className="w-4 h-4 text-[#D42252] shrink-0" />
-                        <span>{skill}</span>
-                      </li>
-                    ))}
+                    {pillar.items.map((skill) => {
+                      const logos = CAPABILITY_ITEM_LOGOS[skill];
+                      return (
+                        <li
+                          key={skill}
+                          className="py-2.5 flex items-center justify-between gap-2.5 text-[15px] text-[#2B1115]"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <Check className="w-4 h-4 text-[#D42252] shrink-0" />
+                            <span>{skill}</span>
+                          </div>
+                          {logos && logos.length > 0 && (
+                            <div
+                              className="flex items-center gap-1.5 shrink-0 select-none"
+                              onContextMenu={(e) => e.preventDefault()}
+                            >
+                              {logos.map((logo) => (
+                                <img
+                                  key={logo.name}
+                                  src={logo.logoSrc}
+                                  alt={`Logo ${logo.name}`}
+                                  title={logo.name}
+                                  draggable={false}
+                                  className="w-5 h-5 rounded object-contain pointer-events-none select-none"
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
+
+              <div>
+                <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#9E1437] mb-3">
+                  Software &amp; Aplikasi yang Dikuasai
+                </h4>
+                <div
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 select-none"
+                  onContextMenu={(e) => e.preventDefault()}
+                >
+                  {SOFTWARE_SKILLS.map((software) => (
+                    <div
+                      key={software.id}
+                      className="flex items-center gap-2.5 bg-white border border-[#F2C6D2] rounded-xl px-3 py-2.5 shadow-[0_4px_14px_-10px_rgba(200,30,75,0.2)]"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#FFF7F9] border border-[#F7DCE4] flex items-center justify-center shrink-0 p-1">
+                        <img
+                          src={software.logoSrc}
+                          alt={`Logo ${software.name}`}
+                          draggable={false}
+                          className="w-full h-full object-contain pointer-events-none select-none"
+                        />
+                      </div>
+                      <span className="font-display text-xs sm:text-[13px] font-semibold text-[#2B1115] leading-snug">
+                        {software.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 

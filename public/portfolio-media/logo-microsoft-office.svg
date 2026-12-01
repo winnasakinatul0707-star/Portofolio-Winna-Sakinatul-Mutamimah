@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ms-office-bg" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C" />
+      <stop offset="50%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#DC2626" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2" />
+  <path
+    d="M16 20.5L36.5 13L49 17V47L36.5 51L16 43.5L36.5 46V21.5L22.5 25.5V40L16 43.5V20.5Z"
+    fill="url(#ms-office-bg)"
+  />
+</svg>

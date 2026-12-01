@@ -433,6 +433,71 @@ export const CAPABILITY_PILLARS = [
   },
 ];
 
+export interface SoftwareSkillItem {
+  id: string;
+  name: string;
+  logoSrc: string;
+}
+
+export const SOFTWARE_SKILLS: SoftwareSkillItem[] = [
+  {
+    id: 'canva',
+    name: 'Canva',
+    logoSrc: '/portfolio-media/logo-canva.svg',
+  },
+  {
+    id: 'capcut',
+    name: 'CapCut',
+    logoSrc: '/portfolio-media/logo-capcut.svg',
+  },
+  {
+    id: 'google-ai-studio',
+    name: 'Google AI Studio',
+    logoSrc: '/portfolio-media/logo-google-ai-studio.svg',
+  },
+  {
+    id: 'microsoft-word',
+    name: 'Microsoft Word',
+    logoSrc: '/portfolio-media/logo-microsoft-word.svg',
+  },
+  {
+    id: 'microsoft-excel',
+    name: 'Microsoft Excel',
+    logoSrc: '/portfolio-media/logo-microsoft-excel.svg',
+  },
+  {
+    id: 'microsoft-office',
+    name: 'Microsoft Office',
+    logoSrc: '/portfolio-media/logo-microsoft-office.svg',
+  },
+  {
+    id: 'lms',
+    name: 'Learning Management System (LMS)',
+    logoSrc: '/portfolio-media/logo-lms.svg',
+  },
+];
+
+export const CAPABILITY_ITEM_LOGOS: Record<string, { name: string; logoSrc: string }[]> = {
+  'Pengelolaan Learning Management System (LMS)': [
+    { name: 'Learning Management System (LMS)', logoSrc: '/portfolio-media/logo-lms.svg' },
+  ],
+  'Canva for Design (Branding, Video & Presentation)': [
+    { name: 'Canva', logoSrc: '/portfolio-media/logo-canva.svg' },
+  ],
+  'Google AI Studio & AI untuk Tenaga Pendidik': [
+    { name: 'Google AI Studio', logoSrc: '/portfolio-media/logo-google-ai-studio.svg' },
+    { name: 'Microsoft Office & AI', logoSrc: '/portfolio-media/logo-microsoft-office.svg' },
+  ],
+  'Data Analysis Fundamental & Microsoft Excel/Word': [
+    { name: 'Microsoft Excel', logoSrc: '/portfolio-media/logo-microsoft-excel.svg' },
+    { name: 'Microsoft Word', logoSrc: '/portfolio-media/logo-microsoft-word.svg' },
+  ],
+  'Video Editing, Desain Grafis & Dokumentasi Ilmiah': [
+    { name: 'CapCut', logoSrc: '/portfolio-media/logo-capcut.svg' },
+    { name: 'Canva', logoSrc: '/portfolio-media/logo-canva.svg' },
+  ],
+};
+
 export const TRAININGS: TrainingItem[] = [
   {
     id: 'train-epd',

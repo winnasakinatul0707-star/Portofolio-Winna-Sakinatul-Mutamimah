@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gai-bg" x1="8" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4285F4" />
+      <stop offset="55%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#1E40AF" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#gai-bg)" />
+  <path
+    d="M32 13C32.9 23.2 40.8 31.1 51 32C40.8 32.9 32.9 40.8 32 51C31.1 40.8 23.2 32.9 13 32C23.2 31.1 31.1 23.2 32 13Z"
+    fill="#FFFFFF"
+  />
+  <circle cx="46.5" cy="17.5" r="3" fill="#BFDBFE" />
+</svg>

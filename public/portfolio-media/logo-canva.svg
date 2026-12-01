@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="canva-bg" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00C4CC" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#7D2AE8" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="28" fill="url(#canva-bg)" />
+  <path
+    d="M42.8 39.2C40.2 43.3 36.1 45.8 31.3 45.8C23.5 45.8 18.2 39.9 18.2 32.1C18.2 24.1 23.7 18.2 31.6 18.2C36.6 18.2 40.5 20.6 42.5 24.6C43 25.6 42.5 26.8 41.4 27.2L38.3 28.3C37.4 28.6 36.5 28.1 36 27.3C34.9 25.4 33.4 24.4 31.4 24.4C27.4 24.4 24.9 27.6 24.9 32.1C24.9 36.5 27.5 39.6 31.4 39.6C33.6 39.6 35.4 38.4 36.7 36.2C37.2 35.4 38.2 35 39.1 35.4L42.1 36.7C43.1 37.1 43.4 38.3 42.8 39.2Z"
+    fill="#FFFFFF"
+  />
+</svg>
