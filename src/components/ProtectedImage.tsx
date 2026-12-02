@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolvePublicAssetUrl } from '../data/mediaStore';
 
 interface ProtectedImageProps {
   src: string;
@@ -21,11 +22,7 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
     e.preventDefault();
   };
 
-  const base = import.meta.env.BASE_URL || '/';
-  const resolvedSrc =
-    src.startsWith('/') && !src.startsWith('//') && !src.startsWith(base)
-      ? `${base.replace(/\/$/, '')}${src}`
-      : src;
+  const resolvedSrc = resolvePublicAssetUrl(src);
 
   return (
     <div

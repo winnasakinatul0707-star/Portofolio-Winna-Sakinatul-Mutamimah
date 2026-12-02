@@ -80,9 +80,9 @@ export const PROFILE = {
   email: 'winnasakinatul0707@gmail.com',
   location: 'Margahayu Selatan, Kab. Bandung, Jawa Barat',
   linkedinUrl: 'https://www.linkedin.com/in/winna-sakinatul-mutamimah-19b88a260',
-  cvPdfPath: 'assets/aistudio/CV_WINNA_SAKINATUL_MUTAMIMAH_MAGANGHUB_FIX_043dc474.pdf',
-  siapKerjaImgPath: 'assets/aistudio/screencapture-siapkerja-kemnaker-go-id-app-prohub-profile-2026-12-01-07_04_50_e8b0422f.png',
-  portraitImgPath: 'images/profil-winna.jpg',
+  cvPdfPath: `${import.meta.env.BASE_URL}assets/aistudio/CV_WINNA_SAKINATUL_MUTAMIMAH_MAGANGHUB_FIX_043dc474.pdf`,
+  siapKerjaImgPath: `${import.meta.env.BASE_URL}assets/aistudio/screencapture-siapkerja-kemnaker-go-id-app-prohub-profile-2026-12-01-07_04_50_e8b0422f.png`,
+  portraitImgPath: `${import.meta.env.BASE_URL}images/profil-winna.jpg`,
   education: {
     degree: 'S1 Pendidikan Guru Sekolah Dasar (PGSD)',
     university: 'Universitas Pendidikan Indonesia — Kampus Cibiru',
@@ -137,10 +137,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Articulate Storyline', 'Design & Development (D&D)', 'Instructional Design', 'Analisis Validasi Ahli'],
     photos: [
-      'images/karya/jepara-1.jpg',
-      'images/karya/jepara-2.jpg',
-      'images/karya/jepara-3.jpg',
-      'images/karya/jepara-4.jpg',
+      `${import.meta.env.BASE_URL}images/karya/jepara-1.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/jepara-2.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/jepara-3.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/jepara-4.jpg`,
     ],
     featured: true,
   },
@@ -162,10 +162,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Google AI Studio', 'Instructional Storytelling', 'Penulisan Esai Ilmiah', 'Desain Konsep AI'],
     photos: [
-      'images/karya/safetoon-1.jpg',
-      'images/karya/safetoon-2.jpg',
-      'images/karya/safetoon-3.jpg',
-      'images/karya/safetoon-4.jpg',
+      `${import.meta.env.BASE_URL}images/karya/safetoon-1.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/safetoon-2.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/safetoon-3.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/safetoon-4.jpg`,
     ],
     featured: true,
   },
@@ -187,10 +187,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Needs Assessment', 'Gamification Design', 'Project Leadership', 'Proposal Simbelmawa'],
     photos: [
-      'images/karya/pkm-1.jpg',
-      'images/karya/pkm-2.jpg',
-      'images/karya/pkm-3.jpg',
-      'images/karya/pkm-4.jpg',
+      `${import.meta.env.BASE_URL}images/karya/pkm-1.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/pkm-2.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/pkm-3.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/pkm-4.jpg`,
     ],
   },
   {
@@ -211,10 +211,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Riset Kualitatif', 'Instrumen Angket', 'Analisis Sosial', 'Academic Writing'],
     photos: [
-      'images/karya/tashdiq-1.jpg',
-      'images/karya/tashdiq-2.jpg',
-      'images/karya/tashdiq-3.jpg',
-      'images/karya/tashdiq-4.jpg',
+      `${import.meta.env.BASE_URL}images/karya/tashdiq-1.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/tashdiq-2.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/tashdiq-3.jpg`,
+      `${import.meta.env.BASE_URL}images/karya/tashdiq-4.jpg`,
     ],
   },
 ];
@@ -235,10 +235,10 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Berkontribusi langsung pada peningkatan keterampilan membaca, menulis, dan berhitung (literasi & numerasi dasar).',
     ],
     photos: [
-      'images/pengalaman/bimba-1.jpg',
-      'images/pengalaman/bimba-2.jpg',
-      'images/pengalaman/bimba-3.jpg',
-      'images/pengalaman/bimba-4.jpg',
+      `${import.meta.env.BASE_URL}images/pengalaman/bimba-1.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/bimba-2.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/bimba-3.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/bimba-4.jpg`,
     ],
   },
   {
@@ -256,10 +256,10 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Menata ulang dan merevitalisasi perpustakaan sekolah agar terstruktur dan kembali aktif digunakan sebagai pusat literasi siswa.',
     ],
     photos: [
-      'images/pengalaman/sukamenak-1.jpg',
-      'images/pengalaman/sukamenak-2.jpg',
-      'images/pengalaman/sukamenak-3.jpg',
-      'images/pengalaman/sukamenak-4.jpg',
+      `${import.meta.env.BASE_URL}images/pengalaman/sukamenak-1.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/sukamenak-2.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/sukamenak-3.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/sukamenak-4.jpg`,
     ],
   },
   {
@@ -277,10 +277,10 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
       'Meningkatkan kepercayaan diri dan pemahaman keislaman peserta melalui fasilitasi kelompok yang komunikatif.',
     ],
     photos: [
-      'images/pengalaman/taruna-bakti-1.jpg',
-      'images/pengalaman/taruna-bakti-2.jpg',
-      'images/pengalaman/taruna-bakti-3.jpg',
-      'images/pengalaman/taruna-bakti-4.jpg',
+      `${import.meta.env.BASE_URL}images/pengalaman/taruna-bakti-1.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/taruna-bakti-2.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/taruna-bakti-3.jpg`,
+      `${import.meta.env.BASE_URL}images/pengalaman/taruna-bakti-4.jpg`,
     ],
   },
 ];
@@ -301,10 +301,10 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Mengoordinasikan tim departemen untuk memastikan target pengembangan kompetensi anggota tercapai tepat sasaran.',
     ],
     photos: [
-      'images/organisasi/tutorial-kadep-1.jpg',
-      'images/organisasi/tutorial-kadep-2.jpg',
-      'images/organisasi/tutorial-kadep-3.jpg',
-      'images/organisasi/tutorial-kadep-4.jpg',
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-kadep-1.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-kadep-2.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-kadep-3.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-kadep-4.jpg`,
     ],
   },
   {
@@ -322,10 +322,10 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Mendukung pengembangan kompetensi serta diakui sebagai Staff Departemen Kaderisasi Terbaik (Januari 2025).',
     ],
     photos: [
-      'images/organisasi/ldk-ukdm-1.jpg',
-      'images/organisasi/ldk-ukdm-2.jpg',
-      'images/organisasi/ldk-ukdm-3.jpg',
-      'images/organisasi/ldk-ukdm-4.jpg',
+      `${import.meta.env.BASE_URL}images/organisasi/ldk-ukdm-1.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/ldk-ukdm-2.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/ldk-ukdm-3.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/ldk-ukdm-4.jpg`,
     ],
   },
   {
@@ -343,10 +343,10 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Melaksanakan pemantauan dan evaluasi (M&E) program untuk memastikan kegiatan pembinaan berjalan sesuai tujuan.',
     ],
     photos: [
-      'images/organisasi/tutorial-bina-1.jpg',
-      'images/organisasi/tutorial-bina-2.jpg',
-      'images/organisasi/tutorial-bina-3.jpg',
-      'images/organisasi/tutorial-bina-4.jpg',
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-bina-1.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-bina-2.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-bina-3.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/tutorial-bina-4.jpg`,
     ],
   },
   {
@@ -364,10 +364,10 @@ export const ORGANIZATIONS: ExperienceItem[] = [
       'Menciptakan suasana kegiatan yang partisipatif sehingga anak-anak merasakan kebersamaan serta antusias mengikuti rangkaian perlombaan.',
     ],
     photos: [
-      'images/organisasi/gen-salima-1.jpg',
-      'images/organisasi/gen-salima-2.jpg',
-      'images/organisasi/gen-salima-3.jpg',
-      'images/organisasi/gen-salima-4.jpg',
+      `${import.meta.env.BASE_URL}images/organisasi/gen-salima-1.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/gen-salima-2.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/gen-salima-3.jpg`,
+      `${import.meta.env.BASE_URL}images/organisasi/gen-salima-4.jpg`,
     ],
   },
 ];
@@ -382,7 +382,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 913',
     credentialDetail:
       'Sertifikasi kompetensi global dalam merancang pengalaman belajar abad ke-21 yang mengintegrasikan teknologi dan kolaborasi.',
-    certificatePhotos: ['images/sertifikasi/mce.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/mce.jpg`],
   },
   {
     id: 'ic3',
@@ -393,7 +393,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 753',
     credentialDetail:
       'Validasi standar internasional literasi komputer, manajemen informasi digital, produktivitas aplikasi, dan keamanan daring.',
-    certificatePhotos: ['images/sertifikasi/ic3.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/ic3.jpg`],
   },
   {
     id: 'ptesol',
@@ -404,7 +404,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     score: 'Skor 470',
     credentialDetail:
       'Sertifikasi kemahiran bahasa Inggris akademik dan profesional dari Balai Bahasa Universitas Pendidikan Indonesia.',
-    certificatePhotos: ['images/sertifikasi/ptesol.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/ptesol.jpg`],
   },
 ];
 
@@ -443,58 +443,58 @@ export const SOFTWARE_SKILLS: SoftwareSkillItem[] = [
   {
     id: 'canva',
     name: 'Canva',
-    logoSrc: '/portfolio-media/logo-canva.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-canva.svg`,
   },
   {
     id: 'capcut',
     name: 'CapCut',
-    logoSrc: '/portfolio-media/logo-capcut.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-capcut.svg`,
   },
   {
     id: 'google-ai-studio',
     name: 'Google AI Studio',
-    logoSrc: '/portfolio-media/logo-google-ai-studio.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-google-ai-studio.svg`,
   },
   {
     id: 'microsoft-word',
     name: 'Microsoft Word',
-    logoSrc: '/portfolio-media/logo-microsoft-word.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-word.svg`,
   },
   {
     id: 'microsoft-excel',
     name: 'Microsoft Excel',
-    logoSrc: '/portfolio-media/logo-microsoft-excel.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-excel.svg`,
   },
   {
     id: 'microsoft-office',
     name: 'Microsoft Office',
-    logoSrc: '/portfolio-media/logo-microsoft-office.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-office.svg`,
   },
   {
     id: 'lms',
     name: 'Learning Management System (LMS)',
-    logoSrc: '/portfolio-media/logo-lms.svg',
+    logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-lms.svg`,
   },
 ];
 
 export const CAPABILITY_ITEM_LOGOS: Record<string, { name: string; logoSrc: string }[]> = {
   'Pengelolaan Learning Management System (LMS)': [
-    { name: 'Learning Management System (LMS)', logoSrc: '/portfolio-media/logo-lms.svg' },
+    { name: 'Learning Management System (LMS)', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-lms.svg` },
   ],
   'Canva for Design (Branding, Video & Presentation)': [
-    { name: 'Canva', logoSrc: '/portfolio-media/logo-canva.svg' },
+    { name: 'Canva', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-canva.svg` },
   ],
   'Google AI Studio & AI untuk Tenaga Pendidik': [
-    { name: 'Google AI Studio', logoSrc: '/portfolio-media/logo-google-ai-studio.svg' },
-    { name: 'Microsoft Office & AI', logoSrc: '/portfolio-media/logo-microsoft-office.svg' },
+    { name: 'Google AI Studio', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-google-ai-studio.svg` },
+    { name: 'Microsoft Office & AI', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-office.svg` },
   ],
   'Data Analysis Fundamental & Microsoft Excel/Word': [
-    { name: 'Microsoft Excel', logoSrc: '/portfolio-media/logo-microsoft-excel.svg' },
-    { name: 'Microsoft Word', logoSrc: '/portfolio-media/logo-microsoft-word.svg' },
+    { name: 'Microsoft Excel', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-excel.svg` },
+    { name: 'Microsoft Word', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-word.svg` },
   ],
   'Video Editing, Desain Grafis & Dokumentasi Ilmiah': [
-    { name: 'CapCut', logoSrc: '/portfolio-media/logo-capcut.svg' },
-    { name: 'Canva', logoSrc: '/portfolio-media/logo-canva.svg' },
+    { name: 'CapCut', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-capcut.svg` },
+    { name: 'Canva', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-canva.svg` },
   ],
 };
 
@@ -508,7 +508,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Metodologi L&D',
     detail:
       'Penyusunan target & penilaian kinerja SDM, Skill Gap Analysis, People Development Plan, mentoring, coaching, serta evaluasi program pelatihan.',
-    certificatePhotos: ['images/pelatihan/epd.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/epd.jpg`],
   },
   {
     id: 'train-canva',
@@ -519,7 +519,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Desain Media',
     detail:
       'Penguasaan desain visual untuk branding, presentasi, video, whiteboard, dokumen, serta materi pelatihan audio-visual.',
-    certificatePhotos: ['images/pelatihan/canva.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/canva.jpg`],
   },
   {
     id: 'train-data-analysis',
@@ -530,7 +530,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Analisis Data',
     detail:
       'Pengolahan, interpretasi, dan visualisasi data dasar untuk mendukung evaluasi program dan pengambilan keputusan berbasis bukti.',
-    certificatePhotos: ['images/pelatihan/data-analysis.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/data-analysis.jpg`],
   },
   {
     id: 'train-ms-word',
@@ -541,7 +541,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Administrasi Dokumen',
     detail:
       'Penyusunan dokumen terstruktur, tata letak profesional, sitasi/referensi otomatis, dan pembuatan laporan kerja standar industri.',
-    certificatePhotos: ['images/pelatihan/ms-word.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-word.jpg`],
   },
   {
     id: 'train-ms-excel',
@@ -552,7 +552,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Administrasi & Olah Data',
     detail:
       'Pengelolaan spreadsheet, rumus dasar, fungsi logika, dan pembuatan tabel pelaporan yang rapi serta akurat.',
-    certificatePhotos: ['images/pelatihan/ms-excel.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-excel.jpg`],
   },
   {
     id: 'train-hp-leadership',
@@ -563,7 +563,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Kepemimpinan',
     detail:
       'Strategi kepemimpinan beretika, komunikasi tim yang efektif, serta pengelolaan tanggung jawab guna mencapai target bersama.',
-    certificatePhotos: ['images/pelatihan/hp-leadership.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/hp-leadership.jpg`],
   },
   {
     id: 'train-ms-21cld',
@@ -574,7 +574,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Training · Desain Pembelajaran Abad 21',
     detail:
       'Perancangan pembelajaran kolaboratif abad ke-21 yang mengintegrasikan konstruksi pengetahuan, pemecahan masalah dunia nyata, komunikasi terampil, serta pemanfaatan TIK.',
-    certificatePhotos: ['images/pelatihan/ms-21cld.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-21cld.jpg`],
   },
   {
     id: 'train-plan-ai',
@@ -585,7 +585,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
     detail:
       'Pemanfaatan kecerdasan buatan untuk inovasi pembelajaran dan produktivitas kerja pada sub kejuruan Teknologi Informasi dan Komunikasi.',
-    certificatePhotos: ['images/pelatihan/plan-ai.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/plan-ai.jpg`],
   },
   {
     id: 'train-toefl',
@@ -596,7 +596,10 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Bahasa Inggris',
     detail: 'Penguatan pemahaman bacaan, struktur akademik, dan komunikasi bahasa Inggris profesional.',
     certificateSlots: 2,
-    certificatePhotos: ['images/pelatihan/toefl-1.jpg', 'images/pelatihan/toefl-2.jpg'],
+    certificatePhotos: [
+      `${import.meta.env.BASE_URL}images/pelatihan/toefl-1.jpg`,
+      `${import.meta.env.BASE_URL}images/pelatihan/toefl-2.jpg`,
+    ],
   },
   {
     id: 'train-ms-ai',
@@ -607,7 +610,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'AI & Pedagogi Abad 21',
     detail:
       'Pemanfaatan kecerdasan buatan yang etis dan efektif untuk merancang pembelajaran abad ke-21 dan produktivitas materi ajar.',
-    certificatePhotos: ['images/pelatihan/ms-ai.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-ai.jpg`],
   },
   {
     id: 'train-hp-website',
@@ -618,7 +621,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Digital & Komunikasi',
     detail:
       'Perancangan struktur konten, pengalaman pengguna, dan indikator kinerja untuk membangun situs web yang komunikatif dan efektif.',
-    certificatePhotos: ['images/pelatihan/hp-website.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/hp-website.jpg`],
   },
   {
     id: 'train-jida-cyber',
@@ -629,7 +632,7 @@ export const TRAININGS: TrainingItem[] = [
     category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
     detail:
       'Penguatan kompetensi jaringan komputer (computer network) dan keamanan siber (cybersecurity) pada sub kejuruan Teknologi Informasi dan Komunikasi.',
-    certificatePhotos: ['images/pelatihan/jida-cyber.jpg'],
+    certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/jida-cyber.jpg`],
   },
 ];
 

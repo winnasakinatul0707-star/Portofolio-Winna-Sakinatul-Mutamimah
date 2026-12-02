@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, ImagePlus, Trash2, ShieldCheck } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/winnaPortfolioData';
-import { StoredMediaItem } from '../data/mediaStore';
+import { StoredMediaItem, withBaseUrl } from '../data/mediaStore';
 import { LightboxPayload } from './LightboxModal';
 import { ProtectedImage } from '../components/ProtectedImage';
 
@@ -200,7 +200,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                           className="relative group rounded-xl overflow-hidden border border-[#FF9EB7]/25 bg-[#21070E] aspect-[16/10]"
                         >
                           <ProtectedImage
-                            src={photo.dataUrl}
+                            src={withBaseUrl(photo.dataUrl)}
                             alt={photo.caption || study.title}
                             clickable
                             onClick={() =>
@@ -208,7 +208,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                                 title: study.title,
                                 subtitle: photo.caption || study.subtitle,
                                 type: 'image',
-                                src: photo.dataUrl,
+                                src: withBaseUrl(photo.dataUrl),
                               })
                             }
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"

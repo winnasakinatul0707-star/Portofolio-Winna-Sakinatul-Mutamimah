@@ -83,12 +83,12 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
     "uploadedAt": 1796161600564
   },
   {
-    "id": "project_tashdiq_1796161643657_0",
+    "id": "project_tashdiq_1796170165511_0",
     "slotKey": "project_tashdiq",
-    "dataUrl": "/portfolio-media/project_tashdiq_1796161643657_0.png",
+    "dataUrl": "/portfolio-media/project_tashdiq_1796170165511_0.png",
     "caption": "Publikasi Ilmiah: Pengaruh Westernisasi terhadap Gaya Hidup Remaja",
-    "fileName": "project_tashdiq_1796161643657_0.png",
-    "uploadedAt": 1796161643657
+    "fileName": "project_tashdiq_1796170165511_0.png",
+    "uploadedAt": 1796170165511
   },
   {
     "id": "exp_bimba_1796161663271_0",

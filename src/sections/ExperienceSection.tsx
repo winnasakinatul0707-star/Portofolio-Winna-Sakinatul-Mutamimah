@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Check, ImagePlus, Trash2 } from 'lucide-react';
 import { ORGANIZATIONS, WORK_EXPERIENCES, ExperienceItem } from '../data/winnaPortfolioData';
-import { StoredMediaItem } from '../data/mediaStore';
+import { StoredMediaItem, withBaseUrl } from '../data/mediaStore';
 import { LightboxPayload } from './LightboxModal';
 import { ProtectedImage } from '../components/ProtectedImage';
 
@@ -116,7 +116,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                     className="relative group rounded-xl overflow-hidden border border-[#F2C6D2] bg-white aspect-[16/10]"
                   >
                     <ProtectedImage
-                      src={photo.dataUrl}
+                      src={withBaseUrl(photo.dataUrl)}
                       alt={photo.caption || item.organization}
                       clickable
                       onClick={() =>
@@ -124,7 +124,7 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
                           title: item.organization,
                           subtitle: `${item.role} · ${item.period}`,
                           type: 'image',
-                          src: photo.dataUrl,
+                          src: withBaseUrl(photo.dataUrl),
                           caption: photo.caption,
                         })
                       }

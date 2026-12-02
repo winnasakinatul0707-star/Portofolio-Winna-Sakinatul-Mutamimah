@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Download, ExternalLink, ShieldCheck } from 'lucide-react';
 import { ProtectedImage } from '../components/ProtectedImage';
+import { withBaseUrl } from '../data/mediaStore';
 
 export interface LightboxPayload {
   title: string;
@@ -55,7 +56,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ item, onClose }) =
             {item.type === 'pdf' ? (
               <>
                 <a
-                  href={item.src}
+                  href={withBaseUrl(item.src)}
                   download
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#2B1115] border border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B] rounded-md transition-colors whitespace-nowrap"
                 >
@@ -63,7 +64,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ item, onClose }) =
                   <span>Unduh</span>
                 </a>
                 <a
-                  href={item.src}
+                  href={withBaseUrl(item.src)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#2B1115] border border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B] rounded-md transition-colors whitespace-nowrap"
@@ -95,13 +96,13 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ item, onClose }) =
         >
           {item.type === 'pdf' ? (
             <iframe
-              src={item.src}
+              src={withBaseUrl(item.src)}
               title={item.title}
               className="w-full h-[70vh] rounded-lg border border-[#E5C7CC] bg-white"
             />
           ) : (
             <ProtectedImage
-              src={item.src}
+              src={withBaseUrl(item.src)}
               alt={item.title}
               wrapperClassName="relative inline-flex items-center justify-center max-w-full max-h-[72vh] select-none"
               className="max-w-full max-h-[72vh] w-auto h-auto object-contain rounded-lg shadow-sm"

@@ -9,6 +9,19 @@ export interface StoredMediaItem {
   uploadedAt: number;
 }
 
+export function resolvePublicAssetUrl(src: string): string {
+  if (!src) return src;
+  if (/^(data:|blob:|https?:\/\/|\/\/)/i.test(src)) {
+    return src;
+  }
+  const cleanPath = src.replace(/^\/+/, '');
+  const base = import.meta.env.BASE_URL || '/';
+  if (base !== '/' && base !== './') {
+    return `${base.replace(/\/$/, '')}/${cleanPath}`;
+  }
+  return cleanPath;
+}
+
 const DB_NAME = 'winna_portfolio_media_db';
 const DB_VERSION = 1;
 const STORE_NAME = 'media_items';

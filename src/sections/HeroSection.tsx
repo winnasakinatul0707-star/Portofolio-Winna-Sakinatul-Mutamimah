@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ArrowUpRight, Camera, Trash2, CheckCircle2, Eye, Pencil } from 'lucide-react';
 import { KPI_METRICS, PROFILE } from '../data/winnaPortfolioData';
-import { StoredMediaItem } from '../data/mediaStore';
+import { StoredMediaItem, withBaseUrl } from '../data/mediaStore';
 import { LightboxPayload } from './LightboxModal';
 import { ProtectedImage } from '../components/ProtectedImage';
 
@@ -133,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {portraitMedia ? (
               <div className="relative flex-1 min-h-[420px] lg:min-h-[500px] rounded-2xl overflow-hidden border-2 border-[#F2C6D2] bg-[#330D17] shadow-[0_20px_50px_-20px_rgba(200,30,75,0.38)] group">
                 <ProtectedImage
-                  src={portraitMedia.dataUrl}
+                  src={withBaseUrl(portraitMedia.dataUrl)}
                   alt={PROFILE.name}
                   clickable
                   onClick={() =>
@@ -141,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       title: PROFILE.name,
                       subtitle: 'Foto Profil Profesional',
                       type: 'image',
-                      src: portraitMedia.dataUrl,
+                      src: withBaseUrl(portraitMedia.dataUrl),
                       caption: portraitMedia.caption,
                     })
                   }
@@ -210,7 +210,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                           title: 'Profil Terverifikasi SIAPkerja Kemnaker ProHub',
                           subtitle: 'Bukti Rekam Jejak Resmi & Skor Sertifikasi',
                           type: 'image',
-                          src: PROFILE.siapKerjaImgPath,
+                          src: withBaseUrl(PROFILE.siapKerjaImgPath),
                         })
                       }
                       className="inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#FFF7F9] hover:text-[#FFB3C6] underline underline-offset-4 transition-colors cursor-pointer"
