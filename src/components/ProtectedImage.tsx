@@ -1,5 +1,5 @@
 import React from 'react';
-import { resolvePublicAssetUrl } from '../data/mediaStore';
+import { withBaseUrl } from '../data/mediaStore';
 
 interface ProtectedImageProps {
   src: string;
@@ -22,7 +22,7 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
     e.preventDefault();
   };
 
-  const resolvedSrc = resolvePublicAssetUrl(src);
+  const resolvedSrc = withBaseUrl(src);
 
   return (
     <div

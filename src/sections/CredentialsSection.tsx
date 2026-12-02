@@ -9,7 +9,7 @@ import {
   SOFTWARE_SKILLS,
   TRAININGS,
 } from '../data/winnaPortfolioData';
-import { resolvePublicAssetUrl, StoredMediaItem } from '../data/mediaStore';
+import { StoredMediaItem, withBaseUrl } from '../data/mediaStore';
 import { LightboxPayload } from './LightboxModal';
 import { ProtectedImage } from '../components/ProtectedImage';
 
@@ -227,7 +227,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                               {logos.map((logo) => (
                                 <img
                                   key={logo.name}
-                                  src={resolvePublicAssetUrl(logo.logoSrc)}
+                                  src={withBaseUrl(logo.logoSrc)}
                                   alt={`Logo ${logo.name}`}
                                   title={logo.name}
                                   draggable={false}
@@ -258,7 +258,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                     >
                       <div className="w-8 h-8 rounded-lg bg-[#FFF7F9] border border-[#F7DCE4] flex items-center justify-center shrink-0 p-1">
                         <img
-                          src={resolvePublicAssetUrl(software.logoSrc)}
+                          src={withBaseUrl(software.logoSrc)}
                           alt={`Logo ${software.name}`}
                           draggable={false}
                           className="w-full h-full object-contain pointer-events-none select-none"

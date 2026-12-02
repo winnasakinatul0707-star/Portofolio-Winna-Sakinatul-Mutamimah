@@ -9,18 +9,22 @@ export interface StoredMediaItem {
   uploadedAt: number;
 }
 
-export function resolvePublicAssetUrl(src: string): string {
-  if (!src) return src;
-  if (/^(data:|blob:|https?:\/\/|\/\/)/i.test(src)) {
-    return src;
+export const withBaseUrl = (path: string): string => {
+  if (!path) return path;
+  if (/^(data:|blob:|https?:\/\/|\/\/)/i.test(path)) {
+    return path;
   }
-  const cleanPath = src.replace(/^\/+/, '');
   const base = import.meta.env.BASE_URL || '/';
-  if (base !== '/' && base !== './') {
-    return `${base.replace(/\/$/, '')}/${cleanPath}`;
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  if (normalizedBase !== '/' && normalizedBase !== './' && path.startsWith(normalizedBase)) {
+    return path;
   }
-  return cleanPath;
-}
+  const cleanPath = path.replace(/^\/+/, '');
+  if (normalizedBase === '/' || normalizedBase === './') {
+    return cleanPath;
+  }
+  return `${normalizedBase}${cleanPath}`;
+};
 
 const DB_NAME = 'winna_portfolio_media_db';
 const DB_VERSION = 1;
