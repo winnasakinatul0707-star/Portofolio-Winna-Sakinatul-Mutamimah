@@ -211,10 +211,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Riset Kualitatif', 'Instrumen Angket', 'Analisis Sosial', 'Academic Writing'],
     photos: [
-      `${import.meta.env.BASE_URL}images/karya/tashdiq-1.jpg`,
-      `${import.meta.env.BASE_URL}images/karya/tashdiq-2.jpg`,
-      `${import.meta.env.BASE_URL}images/karya/tashdiq-3.jpg`,
-      `${import.meta.env.BASE_URL}images/karya/tashdiq-4.jpg`,
+      `${import.meta.env.BASE_URL}portfolio-media/project_tashdiq_1796170165511_0.png`,
     ],
   },
 ];
