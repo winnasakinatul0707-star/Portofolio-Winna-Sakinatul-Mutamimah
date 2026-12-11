@@ -5,7 +5,7 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
   {
     "id": "project_jepara_1796161276946_0",
     "slotKey": "project_jepara",
-    "dataUrl": "/portfolio-media/project_jepara_1796161276946_0.png",
+    "dataUrl": "/portfolio-media/project_jepara_1796161276946_0.jpg",
     "caption": "Pengembangan Media JEPARA Berbasis Articulate Storyline untuk Materi Pantun Kelas 5 SD",
     "fileName": "project_jepara_1796161276946_0.png",
     "uploadedAt": 1796161276946
@@ -13,7 +13,7 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
   {
     "id": "project_jepara_1796161302831_0",
     "slotKey": "project_jepara",
-    "dataUrl": "/portfolio-media/project_jepara_1796161302831_0.png",
+    "dataUrl": "/portfolio-media/project_jepara_1796161302831_0.jpg",
     "caption": "Pengembangan Media JEPARA Berbasis Articulate Storyline untuk Materi Pantun Kelas 5 SD",
     "fileName": "project_jepara_1796161302831_0.png",
     "uploadedAt": 1796161302831
@@ -37,7 +37,7 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
   {
     "id": "project_jepara_1796161397533_0",
     "slotKey": "project_jepara",
-    "dataUrl": "/portfolio-media/project_jepara_1796161397533_0.png",
+    "dataUrl": "/portfolio-media/project_jepara_1796161397533_0.jpg",
     "caption": "Pengembangan Media JEPARA Berbasis Articulate Storyline untuk Materi Pantun Kelas 5 SD",
     "fileName": "project_jepara_1796161397533_0.png",
     "uploadedAt": 1796161397533
@@ -483,11 +483,275 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
     "uploadedAt": 1796162340896
   },
   {
+    "id": "project_tashdiq_1796170165511_0",
+    "slotKey": "project_tashdiq",
+    "dataUrl": "/portfolio-media/project_tashdiq_1796170165511_0.png",
+    "caption": "project_tashdiq_1796170165511_0.png",
+    "fileName": "project_tashdiq_1796170165511_0.png",
+    "uploadedAt": 1796170165511
+  },
+  {
     "id": "project_lmgi_webinar_1796955470145_0",
     "slotKey": "project_lmgi_webinar",
     "dataUrl": "/portfolio-media/project_lmgi_webinar_1796955470145_0.jpg",
     "caption": "project_lmgi_webinar_1796955470145_0.jpg",
     "fileName": "project_lmgi_webinar_1796955470145_0.jpg",
     "uploadedAt": 1796955470145
+  },
+  {
+    "id": "project_lmgi_webinar_1796956958876_0",
+    "slotKey": "project_lmgi_webinar",
+    "dataUrl": "/portfolio-media/project_lmgi_webinar_1796956958876_0.jpg",
+    "caption": "project_lmgi_webinar_1796956958876_0.jpg",
+    "fileName": "project_lmgi_webinar_1796956958876_0.jpg",
+    "uploadedAt": 1796956958876
+  },
+  {
+    "id": "project_lmgi_webinar_1796956966402_0",
+    "slotKey": "project_lmgi_webinar",
+    "dataUrl": "/portfolio-media/project_lmgi_webinar_1796956966402_0.jpg",
+    "caption": "project_lmgi_webinar_1796956966402_0.jpg",
+    "fileName": "project_lmgi_webinar_1796956966402_0.jpg",
+    "uploadedAt": 1796956966402
+  },
+  {
+    "id": "project_lmgi_webinar_1796956991553_0",
+    "slotKey": "project_lmgi_webinar",
+    "dataUrl": "/portfolio-media/project_lmgi_webinar_1796956991553_0.jpg",
+    "caption": "project_lmgi_webinar_1796956991553_0.jpg",
+    "fileName": "project_lmgi_webinar_1796956991553_0.jpg",
+    "uploadedAt": 1796956991553
+  },
+  {
+    "id": "project_lmgi_webinar_1796957016255_0",
+    "slotKey": "project_lmgi_webinar",
+    "dataUrl": "/portfolio-media/project_lmgi_webinar_1796957016255_0.jpg",
+    "caption": "project_lmgi_webinar_1796957016255_0.jpg",
+    "fileName": "project_lmgi_webinar_1796957016255_0.jpg",
+    "uploadedAt": 1796957016255
+  },
+  {
+    "id": "project_ppl_sukamenak_1796957047749_0",
+    "slotKey": "project_ppl_sukamenak",
+    "dataUrl": "/portfolio-media/project_ppl_sukamenak_1796957047749_0.jpg",
+    "caption": "project_ppl_sukamenak_1796957047749_0.jpg",
+    "fileName": "project_ppl_sukamenak_1796957047749_0.jpg",
+    "uploadedAt": 1796957047749
+  },
+  {
+    "id": "project_ppl_sukamenak_1796958255362_0",
+    "slotKey": "project_ppl_sukamenak",
+    "dataUrl": "/portfolio-media/project_ppl_sukamenak_1796958255362_0.jpg",
+    "caption": "project_ppl_sukamenak_1796958255362_0.png",
+    "fileName": "project_ppl_sukamenak_1796958255362_0.png",
+    "uploadedAt": 1796958255362
+  },
+  {
+    "id": "project_ppl_sukamenak_1796958282840_0",
+    "slotKey": "project_ppl_sukamenak",
+    "dataUrl": "/portfolio-media/project_ppl_sukamenak_1796958282840_0.jpg",
+    "caption": "project_ppl_sukamenak_1796958282840_0.png",
+    "fileName": "project_ppl_sukamenak_1796958282840_0.png",
+    "uploadedAt": 1796958282840
+  },
+  {
+    "id": "project_ppl_sukamenak_1796958308848_0",
+    "slotKey": "project_ppl_sukamenak",
+    "dataUrl": "/portfolio-media/project_ppl_sukamenak_1796958308848_0.jpg",
+    "caption": "project_ppl_sukamenak_1796958308848_0.png",
+    "fileName": "project_ppl_sukamenak_1796958308848_0.png",
+    "uploadedAt": 1796958308848
+  },
+  {
+    "id": "project_ppl_sukamenak_1796958403554_0",
+    "slotKey": "project_ppl_sukamenak",
+    "dataUrl": "/portfolio-media/project_ppl_sukamenak_1796958403554_0.jpg",
+    "caption": "project_ppl_sukamenak_1796958403554_0.jpg",
+    "fileName": "project_ppl_sukamenak_1796958403554_0.jpg",
+    "uploadedAt": 1796958403554
+  },
+  {
+    "id": "project_gerakan_indonesia_bersih_1796958417561_0",
+    "slotKey": "project_gerakan_indonesia_bersih",
+    "dataUrl": "/portfolio-media/project_gerakan_indonesia_bersih_1796958417561_0.jpg",
+    "caption": "project_gerakan_indonesia_bersih_1796958417561_0.png",
+    "fileName": "project_gerakan_indonesia_bersih_1796958417561_0.png",
+    "uploadedAt": 1796958417561
+  },
+  {
+    "id": "project_gerakan_indonesia_bersih_1796958593965_0",
+    "slotKey": "project_gerakan_indonesia_bersih",
+    "dataUrl": "/portfolio-media/project_gerakan_indonesia_bersih_1796958593965_0.jpg",
+    "caption": "project_gerakan_indonesia_bersih_1796958593965_0.png",
+    "fileName": "project_gerakan_indonesia_bersih_1796958593965_0.png",
+    "uploadedAt": 1796958593965
+  },
+  {
+    "id": "project_jepara_1796958626735_0",
+    "slotKey": "project_jepara",
+    "dataUrl": "/portfolio-media/project_jepara_1796958626735_0.jpg",
+    "caption": "project_jepara_1796958626735_0.png",
+    "fileName": "project_jepara_1796958626735_0.png",
+    "uploadedAt": 1796958626735
+  },
+  {
+    "id": "project_pkm_1796958796744_0",
+    "slotKey": "project_pkm",
+    "dataUrl": "/portfolio-media/project_pkm_1796958796744_0.jpg",
+    "caption": "project_pkm_1796958796744_0.png",
+    "fileName": "project_pkm_1796958796744_0.png",
+    "uploadedAt": 1796958796744
+  },
+  {
+    "id": "project_gerakan_indonesia_bersih_1796958898130_0",
+    "slotKey": "project_gerakan_indonesia_bersih",
+    "dataUrl": "/portfolio-media/project_gerakan_indonesia_bersih_1796958898130_0.jpg",
+    "caption": "project_gerakan_indonesia_bersih_1796958898130_0.png",
+    "fileName": "project_gerakan_indonesia_bersih_1796958898130_0.png",
+    "uploadedAt": 1796958898130
+  },
+  {
+    "id": "project_jepara_1796959027830_0",
+    "slotKey": "project_jepara",
+    "dataUrl": "/portfolio-media/project_jepara_1796959027830_0.png",
+    "caption": "project_jepara_1796959027830_0.png",
+    "fileName": "project_jepara_1796959027830_0.png",
+    "uploadedAt": 1796959027830
+  },
+  {
+    "id": "project_pai_mentoring_1796960595283_2",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796960595283_2.jpg",
+    "caption": "project_pai_mentoring_1796960595283_2.png",
+    "fileName": "project_pai_mentoring_1796960595283_2.png",
+    "uploadedAt": 1796960595283
+  },
+  {
+    "id": "project_pai_mentoring_1796960595646_3",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796960595646_3.jpg",
+    "caption": "project_pai_mentoring_1796960595646_3.png",
+    "fileName": "project_pai_mentoring_1796960595646_3.png",
+    "uploadedAt": 1796960595646
+  },
+  {
+    "id": "project_digital_learning_systems_1796961514709_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961514709_0.jpg",
+    "caption": "project_digital_learning_systems_1796961514709_0.png",
+    "fileName": "project_digital_learning_systems_1796961514709_0.png",
+    "uploadedAt": 1796961514709
+  },
+  {
+    "id": "project_digital_learning_systems_1796961520723_1",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961520723_1.jpg",
+    "caption": "project_digital_learning_systems_1796961520723_1.png",
+    "fileName": "project_digital_learning_systems_1796961520723_1.png",
+    "uploadedAt": 1796961520723
+  },
+  {
+    "id": "project_digital_learning_systems_1796961576789_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961576789_0.png",
+    "caption": "project_digital_learning_systems_1796961576789_0.png",
+    "fileName": "project_digital_learning_systems_1796961576789_0.png",
+    "uploadedAt": 1796961576789
+  },
+  {
+    "id": "project_digital_learning_systems_1796961578549_1",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961578549_1.png",
+    "caption": "project_digital_learning_systems_1796961578549_1.png",
+    "fileName": "project_digital_learning_systems_1796961578549_1.png",
+    "uploadedAt": 1796961578549
+  },
+  {
+    "id": "project_digital_learning_systems_1796961701335_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961701335_0.jpg",
+    "caption": "project_digital_learning_systems_1796961701335_0.png",
+    "fileName": "project_digital_learning_systems_1796961701335_0.png",
+    "uploadedAt": 1796961701335
+  },
+  {
+    "id": "project_digital_learning_systems_1796961866726_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961866726_0.jpg",
+    "caption": "project_digital_learning_systems_1796961866726_0.jpg",
+    "fileName": "project_digital_learning_systems_1796961866726_0.jpg",
+    "uploadedAt": 1796961866726
+  },
+  {
+    "id": "project_digital_learning_systems_1796961868686_1",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961868686_1.jpg",
+    "caption": "project_digital_learning_systems_1796961868686_1.jpg",
+    "fileName": "project_digital_learning_systems_1796961868686_1.jpg",
+    "uploadedAt": 1796961868686
+  },
+  {
+    "id": "project_digital_learning_systems_1796961868834_2",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961868834_2.jpg",
+    "caption": "project_digital_learning_systems_1796961868834_2.jpg",
+    "fileName": "project_digital_learning_systems_1796961868834_2.jpg",
+    "uploadedAt": 1796961868834
+  },
+  {
+    "id": "project_digital_learning_systems_1796961897582_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961897582_0.jpg",
+    "caption": "project_digital_learning_systems_1796961897582_0.jpg",
+    "fileName": "project_digital_learning_systems_1796961897582_0.jpg",
+    "uploadedAt": 1796961897582
+  },
+  {
+    "id": "project_digital_learning_systems_1796961960694_0",
+    "slotKey": "project_digital_learning_systems",
+    "dataUrl": "/portfolio-media/project_digital_learning_systems_1796961960694_0.png",
+    "caption": "project_digital_learning_systems_1796961960694_0.png",
+    "fileName": "project_digital_learning_systems_1796961960694_0.png",
+    "uploadedAt": 1796961960694
+  },
+  {
+    "id": "project_pai_mentoring_1796962194344_0",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796962194344_0.jpg",
+    "caption": "project_pai_mentoring_1796962194344_0.png",
+    "fileName": "project_pai_mentoring_1796962194344_0.png",
+    "uploadedAt": 1796962194344
+  },
+  {
+    "id": "project_pai_mentoring_1796962195312_1",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796962195312_1.png",
+    "caption": "project_pai_mentoring_1796962195312_1.png",
+    "fileName": "project_pai_mentoring_1796962195312_1.png",
+    "uploadedAt": 1796962195312
+  },
+  {
+    "id": "project_pai_mentoring_1796962195779_2",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796962195779_2.jpg",
+    "caption": "project_pai_mentoring_1796962195779_2.png",
+    "fileName": "project_pai_mentoring_1796962195779_2.png",
+    "uploadedAt": 1796962195779
+  },
+  {
+    "id": "project_pai_mentoring_1796962197389_3",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796962197389_3.jpg",
+    "caption": "project_pai_mentoring_1796962197389_3.png",
+    "fileName": "project_pai_mentoring_1796962197389_3.png",
+    "uploadedAt": 1796962197389
+  },
+  {
+    "id": "project_pai_mentoring_1796962286882_0",
+    "slotKey": "project_pai_mentoring",
+    "dataUrl": "/portfolio-media/project_pai_mentoring_1796962286882_0.png",
+    "caption": "project_pai_mentoring_1796962286882_0.png",
+    "fileName": "project_pai_mentoring_1796962286882_0.png",
+    "uploadedAt": 1796962286882
   }
 ];

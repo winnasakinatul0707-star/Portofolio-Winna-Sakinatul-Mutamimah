@@ -218,9 +218,10 @@ export function compressImageFile(file: File, maxDimension = 1600, quality = 0.8
           resolve(result);
           return;
         }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
-        const outputMime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
-        resolve(canvas.toDataURL(outputMime, quality));
+        resolve(canvas.toDataURL('image/jpeg', quality));
       };
       img.onerror = () => reject(new Error('Gagal memproses file gambar.'));
       img.src = result;
