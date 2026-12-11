@@ -80,7 +80,7 @@ export const PROFILE = {
   shortName: 'Winna Sakinatul M.',
   degree: 'S1 Pendidikan Guru Sekolah Dasar · Universitas Pendidikan Indonesia',
   gpa: '3.70 / 4.00',
-  honors: 'Predikat Pujian (Cum Laude)',
+  honors: 'Very Satisfactory',
   studyPeriod: 'Sep 2022 – Agu 2026',
   location: 'Margahayu Selatan, Kab. Bandung, Jawa Barat',
   email: 'winnasakinatul0707@gmail.com',
@@ -93,13 +93,13 @@ export const PROFILE = {
   targetRoles: 'Learning & Development (L&D) · Research & Development (R&D) · Instructional Design',
   headline: 'Merancang pengalaman belajar yang terukur, manusiawi, dan berbasis riset.',
   leadCopy:
-    'Lulusan S1 PGSD Universitas Pendidikan Indonesia (IPK 3,70 · Predikat Pujian) dengan rekam jejak Design & Development (D&D) media pembelajaran digital, perancangan modul pelatihan kaderisasi, pendampingan 265+ peserta didik, serta sertifikasi resmi Microsoft Certified Educator (Skor 913) dan IC3 Digital Literacy (Skor 753).',
+    'Lulusan S1 PGSD Universitas Pendidikan Indonesia (IPK 3,70 · Very Satisfactory) dengan rekam jejak Design & Development (D&D) media pembelajaran digital, perancangan modul pelatihan kaderisasi, pendampingan 265+ peserta didik, serta sertifikasi resmi Microsoft Certified Educator (Skor 913) dan IC3 Digital Literacy (Skor 753).',
 };
 
 export const PROOF_METRICS: ProofMetric[] = [
   {
     value: '3.70',
-    label: 'IPK Cum Laude (Skala 4.00)',
+    label: 'GPA Very Satisfactory (Scale 4.00)',
     context: 'S1 PGSD Kampus Cibiru, UPI · 2022–2026',
   },
   {

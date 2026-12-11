@@ -146,7 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     {PROFILE.name}
                   </p>
                   <p className="text-sm font-medium text-[#FF9EB7] mt-1">
-                    Bachelor of PGSD UPI · GPA 3.70 (Cum Laude)
+                    Bachelor of PGSD UPI · GPA 3.70 (Very Satisfactory)
                   </p>
                 </div>
 

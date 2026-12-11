@@ -19,6 +19,7 @@ import {
   deleteMediaItem,
   deleteSlotMedia,
   getAllMedia,
+  getInitialMedia,
   importMediaBundle,
   replaceSlotSingleMedia,
   saveMediaItem,
@@ -27,7 +28,9 @@ import {
 
 export default function App() {
   const isProductionBuild = import.meta.env.PROD;
-  const [mediaItems, setMediaItems] = useState<StoredMediaItem[]>([]);
+  const [mediaItems, setMediaItems] = useState<StoredMediaItem[]>(() =>
+    isProductionBuild ? getInitialMedia() : []
+  );
   const [isEditMode, setIsEditMode] = useState(false);
   const [isPublishedPreview, setIsPublishedPreview] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<LightboxPayload | null>(null);
@@ -49,8 +52,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    refreshMedia();
-  }, []);
+    if (!isProductionBuild) {
+      refreshMedia();
+    }
+  }, [isProductionBuild]);
 
   const portraitMedia = mediaItems.find((item) => item.slotKey === 'hero_portrait');
 

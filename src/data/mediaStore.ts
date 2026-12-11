@@ -81,10 +81,14 @@ async function clearLegacyIndexedDb(): Promise<void> {
 
 let legacySynced = false;
 
+export function getInitialMedia(): StoredMediaItem[] {
+  return [...PUBLISHED_MEDIA].sort((a, b) => a.uploadedAt - b.uploadedAt);
+}
+
 export async function getAllMedia(): Promise<StoredMediaItem[]> {
   // In published production build, always serve baked static media manifest (read-only).
   if (import.meta.env.PROD) {
-    return [...PUBLISHED_MEDIA].sort((a, b) => a.uploadedAt - b.uploadedAt);
+    return getInitialMedia();
   }
 
   try {

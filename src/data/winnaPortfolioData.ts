@@ -75,9 +75,9 @@ export const PROFILE = {
   name: 'Winna Sakinatul Mutamimah',
   shortName: 'Winna Sakinatul Mutamimah',
   monogram: 'WSM',
-  kicker: 'Bachelor of PGSD UPI (GPA 3.70 – Cum Laude) · Learning Design & L&D · Bandung',
+  kicker: 'Bachelor of PGSD UPI (GPA 3.70 – Very Satisfactory) · Learning Design & L&D · Bandung',
   lead:
-    'A Primary School Teacher Education (PGSD) graduate from Universitas Pendidikan Indonesia (GPA 3.70 – Cum Laude) with a strong interest in Learning Design and experience designing end-to-end learning programs and experiences—from needs analysis and pre-tests, curriculum, module, and handbook development, to assessment rubric design and monitoring & evaluation (M&E). Skilled in developing interactive digital learning media using the Design & Development (D&D) method with Articulate Storyline, educational videos, and AI-supported media concepts (Google AI Studio), as well as facilitating teacher workshops, participant mentoring, and organizational capacity development programs. Supported by Microsoft Certified Educator (913), IC3 Digital Literacy (753), and Employee Performance & Development certifications, I am committed to delivering high-quality learning solutions while continuously learning, growing, and actively contributing to organizational success.',
+    'A Primary School Teacher Education (PGSD) graduate from Universitas Pendidikan Indonesia (GPA 3.70 – Very Satisfactory) with a strong interest in Learning Design and experience designing end-to-end learning programs and experiences—from needs analysis and pre-tests, curriculum, module, and handbook development, to assessment rubric design and monitoring & evaluation (M&E). Skilled in developing interactive digital learning media using the Design & Development (D&D) method with Articulate Storyline, educational videos, and AI-supported media concepts (Google AI Studio), as well as facilitating teacher workshops, participant mentoring, and organizational capacity development programs. Supported by Microsoft Certified Educator (913), IC3 Digital Literacy (753), and Employee Performance & Development certifications, I am committed to delivering high-quality learning solutions while continuously learning, growing, and actively contributing to organizational success.',
   phone: '+62 831-2100-7229',
   whatsappUrl: 'https://wa.me/6283121007229',
   email: 'winnasakinatul0707@gmail.com',
@@ -91,7 +91,7 @@ export const PROFILE = {
     university: 'Universitas Pendidikan Indonesia — Cibiru Campus',
     period: 'September 2022 – August 2026',
     gpa: '3.70 / 4.00',
-    honors: 'Cum Laude (With Honors)',
+    honors: 'Very Satisfactory',
     thesis:
       'Development of JEPARA Learning Media Using Articulate Storyline for Grade 5 Elementary School Pantun Writing.',
   },
@@ -100,7 +100,7 @@ export const PROFILE = {
 export const KPI_METRICS = [
   {
     value: '3.70 / 4.00',
-    label: 'GPA With Honors (Cum Laude)',
+    label: 'GPA (Very Satisfactory)',
     context: 'PGSD UPI · D&D Articulate Storyline Research',
   },
   {
