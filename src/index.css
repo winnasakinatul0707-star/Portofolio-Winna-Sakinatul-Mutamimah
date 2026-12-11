@@ -2,13 +2,13 @@
 
 @theme {
   --font-display: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-sans: "Lora", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
   --font-serif: "Lora", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  html {
+  html, body {
     font-family: var(--font-sans);
     color: #2B1115;
     background-color: #FFF7F9;

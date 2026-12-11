@@ -78,12 +78,12 @@ export default function App() {
         uploadedAt: Date.now(),
       });
       await refreshMedia();
-      showToast('Foto profil berhasil dipasang dan disimpan ke proyek.');
+      showToast('Profile photo uploaded and saved to the project.');
     } catch (err) {
       showToast(
         err instanceof Error
           ? err.message
-          : 'Gagal memproses foto. Pastikan format gambar valid (JPG/PNG/WEBP).'
+          : 'Failed to process photo. Please use a valid image format (JPG/PNG/WEBP).'
       );
     }
   };
@@ -109,12 +109,12 @@ export default function App() {
         });
       }
       await refreshMedia();
-      showToast(`${fileArray.length} foto berhasil disimpan ke proyek.`);
+      showToast(`${fileArray.length} photo(s) saved to the project.`);
     } catch (err) {
       showToast(
         err instanceof Error
           ? err.message
-          : 'Gagal mengunggah beberapa foto. Coba gunakan file JPG/PNG.'
+          : 'Failed to upload some photos. Please try JPG/PNG files.'
       );
     }
   };
@@ -136,12 +136,12 @@ export default function App() {
         uploadedAt: Date.now(),
       });
       await refreshMedia();
-      showToast('Sertifikat pelatihan berhasil disimpan ke proyek.');
+      showToast('Training certificate saved to the project.');
     } catch (err) {
       showToast(
         err instanceof Error
           ? err.message
-          : 'Gagal mengunggah sertifikat. Coba gunakan file JPG/PNG.'
+          : 'Failed to upload certificate. Please try a JPG/PNG file.'
       );
     }
   };
@@ -151,9 +151,9 @@ export default function App() {
     try {
       await deleteMediaItem(id);
       await refreshMedia();
-      showToast('Foto dihapus dari portofolio.');
+      showToast('Photo removed from portfolio.');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Gagal menghapus foto.');
+      showToast(err instanceof Error ? err.message : 'Failed to delete photo.');
     }
   };
 
@@ -162,9 +162,9 @@ export default function App() {
     try {
       await deleteSlotMedia(slotKey);
       await refreshMedia();
-      showToast('Foto pada bagian ini telah dihapus. Silakan unggah foto pengganti.');
+      showToast('Photos in this section were removed. Upload replacement photos anytime.');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Gagal menghapus foto.');
+      showToast(err instanceof Error ? err.message : 'Failed to delete photos.');
     }
   };
 
@@ -178,7 +178,7 @@ export default function App() {
     a.download = 'winna-portfolio-photos-backup.json';
     a.click();
     URL.revokeObjectURL(url);
-    showToast('Cadangan foto berhasil diekspor.');
+    showToast('Photo backup exported.');
   };
 
   const handleImportBackup = async (file: File) => {
@@ -187,13 +187,13 @@ export default function App() {
       const text = await file.text();
       const parsed = JSON.parse(text) as StoredMediaItem[];
       if (!Array.isArray(parsed)) {
-        throw new Error('Format cadangan tidak valid.');
+        throw new Error('Invalid backup format.');
       }
       await importMediaBundle(parsed);
       await refreshMedia();
-      showToast('Cadangan foto berhasil dipulihkan ke proyek.');
+      showToast('Photo backup restored to the project.');
     } catch {
-      showToast('File cadangan tidak valid.');
+      showToast('Invalid backup file.');
     }
   };
 
@@ -202,9 +202,9 @@ export default function App() {
     try {
       await clearAllMedia();
       await refreshMedia();
-      showToast('Seluruh foto unggahan telah direset.');
+      showToast('All uploaded photos have been reset.');
     } catch {
-      showToast('Gagal mereset foto.');
+      showToast('Failed to reset photos.');
     }
   };
 

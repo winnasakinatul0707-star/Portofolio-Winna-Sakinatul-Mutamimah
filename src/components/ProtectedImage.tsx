@@ -51,7 +51,7 @@ export const ProtectedImage: React.FC<ProtectedImageProps> = ({
         onDragStart={preventSave}
         role={clickable && onClick ? 'button' : undefined}
         tabIndex={clickable && onClick ? 0 : undefined}
-        aria-label={clickable && onClick ? `Perbesar ${alt}` : undefined}
+        aria-label={clickable && onClick ? `Enlarge ${alt}` : undefined}
         onKeyDown={
           clickable && onClick
             ? (e) => {

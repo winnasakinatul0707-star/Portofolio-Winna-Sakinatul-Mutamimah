@@ -3,11 +3,11 @@ import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 const NAV_LINKS = [
-  { label: 'Ringkasan', href: '#ringkasan' },
-  { label: 'Karya & Riset', href: '#karya' },
-  { label: 'Pengalaman', href: '#pengalaman' },
-  { label: 'Sertifikasi', href: '#sertifikasi' },
-  { label: 'Kontak', href: '#kontak' },
+  { label: 'Overview', href: '#ringkasan' },
+  { label: 'Projects & Works', href: '#karya' },
+  { label: 'Experience', href: '#pengalaman' },
+  { label: 'Certifications', href: '#sertifikasi' },
+  { label: 'Contact', href: '#kontak' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
         </a>
 
         <div className="hidden lg:flex items-center gap-7">
-          <nav className="flex items-center gap-7 font-display text-[15px] font-medium text-[#6B3B45]" aria-label="Navigasi Utama">
+          <nav className="flex items-center gap-7 font-display text-[15px] font-medium text-[#6B3B45]" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
@@ -45,7 +45,7 @@ export const Navbar: React.FC = () => {
             href="#kontak"
             className="inline-flex items-center px-4 py-2 font-display text-sm font-semibold bg-[#C81E4B] hover:bg-[#9E1437] text-white rounded-md shadow-sm transition-colors whitespace-nowrap shrink-0"
           >
-            Hubungi Saya
+            Contact Me
           </a>
         </div>
 
@@ -54,7 +54,7 @@ export const Navbar: React.FC = () => {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex items-center justify-center w-11 h-11 text-[#2B1115] hover:text-[#C81E4B] rounded-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C81E4B]"
-            aria-label={mobileOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -71,7 +71,7 @@ export const Navbar: React.FC = () => {
             transition={{ duration: 0.22, ease: 'easeOut' }}
             className="lg:hidden overflow-hidden border-t border-[#F2C6D2] bg-[#FFF7F9]"
           >
-            <nav className="flex flex-col gap-3 px-6 py-4 font-display text-[15px] font-medium text-[#2B1115]" aria-label="Navigasi Seluler">
+            <nav className="flex flex-col gap-3 px-6 py-4 font-display text-[15px] font-medium text-[#2B1115]" aria-label="Mobile Navigation">
               {NAV_LINKS.map((item) => (
                 <a
                   key={item.href}

@@ -18,6 +18,7 @@ const __dirname = path.dirname(__filename);
 
 const IS_PROD = process.env.NODE_ENV === 'production';
 const PORT = Number(process.env.PORT || 3000);
+const BASE_PATH = '/Portofolio-Winna-Sakinatul-Mutamimah';
 
 const PUBLIC_MEDIA_DIR = path.resolve(__dirname, 'public', 'portfolio-media');
 const PUBLISHED_TS_PATH = path.resolve(__dirname, 'src', 'data', 'publishedMedia.ts');
@@ -315,13 +316,17 @@ async function startServer() {
   });
 
   if (IS_PROD) {
-    app.use(express.static(DIST_DIR));
+    app.use(`${BASE_PATH}/portfolio-media`, express.static(PUBLIC_MEDIA_DIR));
     app.use('/portfolio-media', express.static(PUBLIC_MEDIA_DIR));
+    app.use(BASE_PATH, express.static(DIST_DIR));
+    app.use(express.static(DIST_DIR));
     app.get('*', (_req: Request, res: Response) => {
       res.sendFile(path.join(DIST_DIR, 'index.html'));
     });
   } else {
     ensureMediaDir();
+    readPublishedManifest();
+    app.use(`${BASE_PATH}/portfolio-media`, express.static(PUBLIC_MEDIA_DIR));
     app.use('/portfolio-media', express.static(PUBLIC_MEDIA_DIR));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

@@ -61,7 +61,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ item, onClose }) =
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#2B1115] border border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B] rounded-md transition-colors whitespace-nowrap"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Unduh</span>
+                  <span>Download</span>
                 </a>
                 <a
                   href={withBaseUrl(item.src)}
@@ -70,20 +70,20 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({ item, onClose }) =
                   className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-[#2B1115] border border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B] rounded-md transition-colors whitespace-nowrap"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  <span>Tab Baru</span>
+                  <span>New Tab</span>
                 </a>
               </>
             ) : (
               <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 font-display text-xs font-medium text-[#9E1437] bg-[#FDE8EE] border border-[#F4B6C7] rounded-md whitespace-nowrap">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C81E4B]" />
-                <span>Pratinjau Terproteksi</span>
+                <span>Protected Preview</span>
               </span>
             )}
             <button
               type="button"
               onClick={onClose}
               className="inline-flex items-center justify-center w-10 h-10 text-[#2B1115] hover:text-[#C81E4B] rounded-md transition-colors cursor-pointer"
-              aria-label="Tutup pratinjau"
+              aria-label="Close preview"
             >
               <X className="w-5 h-5" />
             </button>

@@ -12,13 +12,15 @@ export interface ProofAsset {
 export interface CaseStudy {
   id: string;
   slotKey: string;
-  category: 'Media & L&D' | 'Riset & Publikasi' | 'Kepemimpinan & Inovasi';
+  category: 'Learning Design & L&D' | 'Leadership & Innovation';
   year: string;
   role: string;
   title: string;
   subtitle: string;
   summary: string;
-  methodology: string;
+  methodology?: string;
+  roleTitle?: string;
+  roleItems?: string[];
   outcomes: string[];
   tools: string[];
   photos: string[];
@@ -34,6 +36,7 @@ export interface ExperienceItem {
   period: string;
   location: string;
   impactMetric: string;
+  projectOverview?: string;
   highlights: string[];
   photos: string[];
 }
@@ -72,70 +75,224 @@ export const PROFILE = {
   name: 'Winna Sakinatul Mutamimah',
   shortName: 'Winna Sakinatul Mutamimah',
   monogram: 'WSM',
-  kicker: 'S1 Pendidikan Guru Sekolah Dasar (PGSD) UPI · IPK 3,70 (Predikat Pujian) · Bandung',
+  kicker: 'Bachelor of PGSD UPI (GPA 3.70 – Cum Laude) · Learning Design & L&D · Bandung',
   lead:
-    'Lulusan S1 PGSD Universitas Pendidikan Indonesia (IPK 3,70 – Predikat Pujian) yang berpengalaman dalam pengajaran, penulisan ilmiah, analisis data, serta pengembangan media pembelajaran digital berbasis metode Design & Development (D&D). Memiliki ketertarikan pada bidang Research & Development dan Learning & Development, meliputi analisis kebutuhan pelatihan, perancangan materi pelatihan, pengembangan kurikulum, modul/silabus, serta inovasi media pembelajaran. Kemampuan yang dimiliki meliputi kepemimpinan organisasi, koordinasi program, pemecahan masalah yang kuat dan mentoring peserta. Memiliki sertifikasi Microsoft Certified Educator dan IC3 Digital Literacy, sertifikat pelatihan Learning & Development (Employee Performance and Development) dan Microsoft Office. Berkomitmen untuk menghasilkan pekerjaan berkualitas tinggi, senantiasa belajar dan berkembang serta berkontribusi aktif terhadap kesuksesan organisasi.',
+    'A Primary School Teacher Education (PGSD) graduate from Universitas Pendidikan Indonesia (GPA 3.70 – Cum Laude) with a strong interest in Learning Design and experience designing end-to-end learning programs and experiences—from needs analysis and pre-tests, curriculum, module, and handbook development, to assessment rubric design and monitoring & evaluation (M&E). Skilled in developing interactive digital learning media using the Design & Development (D&D) method with Articulate Storyline, educational videos, and AI-supported media concepts (Google AI Studio), as well as facilitating teacher workshops, participant mentoring, and organizational capacity development programs. Supported by Microsoft Certified Educator (913), IC3 Digital Literacy (753), and Employee Performance & Development certifications, I am committed to delivering high-quality learning solutions while continuously learning, growing, and actively contributing to organizational success.',
   phone: '+62 831-2100-7229',
   whatsappUrl: 'https://wa.me/6283121007229',
   email: 'winnasakinatul0707@gmail.com',
-  location: 'Margahayu Selatan, Kab. Bandung, Jawa Barat',
+  location: 'Margahayu Selatan, Bandung Regency, West Java',
   linkedinUrl: 'https://www.linkedin.com/in/winna-sakinatul-mutamimah-19b88a260',
   cvPdfPath: `${import.meta.env.BASE_URL}assets/aistudio/CV_WINNA_SAKINATUL_MUTAMIMAH_MAGANGHUB_FIX_043dc474.pdf`,
   siapKerjaImgPath: `${import.meta.env.BASE_URL}assets/aistudio/screencapture-siapkerja-kemnaker-go-id-app-prohub-profile-2026-12-01-07_04_50_e8b0422f.png`,
   portraitImgPath: `${import.meta.env.BASE_URL}images/profil-winna.jpg`,
   education: {
-    degree: 'S1 Pendidikan Guru Sekolah Dasar (PGSD)',
-    university: 'Universitas Pendidikan Indonesia — Kampus Cibiru',
-    period: 'September 2022 – Agustus 2026',
-    gpa: '3,70 / 4,00',
-    honors: 'Predikat Pujian (Cum Laude)',
+    degree: 'Bachelor of Primary School Teacher Education (S1 PGSD)',
+    university: 'Universitas Pendidikan Indonesia — Cibiru Campus',
+    period: 'September 2022 – August 2026',
+    gpa: '3.70 / 4.00',
+    honors: 'Cum Laude (With Honors)',
     thesis:
-      'Pengembangan Media JEPARA Berbasis Articulate Storyline untuk Materi Pantun Kelas 5 SD.',
+      'Development of JEPARA Learning Media Using Articulate Storyline for Grade 5 Elementary School Pantun Writing.',
   },
 };
 
 export const KPI_METRICS = [
   {
-    value: '3,70 / 4,00',
-    label: 'IPK Predikat Pujian',
-    context: 'S1 PGSD UPI · Lulus Agustus 2026',
+    value: '3.70 / 4.00',
+    label: 'GPA With Honors (Cum Laude)',
+    context: 'PGSD UPI · D&D Articulate Storyline Research',
   },
   {
-    value: '225+ Siswa',
-    label: 'Pengajaran & Mentoring Siswa',
-    context: 'SDN Sukamenak 03 & SMP Taruna Bakti',
+    value: '225+ Learners',
+    label: 'Program Design & Learning Facilitation',
+    context: 'SDN Sukamenak 03, SMP Taruna Bakti & Tutorial PAI',
   },
   {
     value: '913 · 753',
-    label: 'Skor Sertifikasi Global',
+    label: 'Global Educator & Digital Certifications',
     context: 'Microsoft MCE (913) & Certiport IC3 (753)',
   },
   {
-    value: '16 / 147 Tim',
-    label: 'Finalis Nasional Edudaytrich',
-    context: 'Lomba Esai BEM SV IPB University 2026',
+    value: '16 / 147 Teams',
+    label: 'National AI Educational Media Finalist',
+    context: 'SafeToon AI · Edudaytrich 2026 BEM SV IPB',
   },
 ];
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    id: 'pai-tutorial-mentoring',
+    slotKey: 'project_pai_mentoring',
+    category: 'Learning Design & L&D',
+    year: '2023 – 2025',
+    role: 'Learning Design & Curriculum Coordinator · Mentor',
+    title: 'PAI Tutorial Mentoring',
+    subtitle: 'Structured Learning Support Initiative · UPI Cibiru Campus',
+    summary:
+      "The Islamic Religious Education (PAI) Tutorial Program is a structured learning support initiative designed to strengthen university students' understanding of course materials through a mentoring-based approach. The program is supported by a curriculum developed in collaboration with lecturers, learning modules, participant handbooks, baseline assessments, and an evaluation framework to ensure alignment between the learning process and program objectives.",
+    roleTitle: 'Role',
+    roleItems: [
+      "Designed and administered pre-tests to identify participants' baseline knowledge and map their learning needs.",
+      'Developed the program framework, mapped learning needs, and collaborated with lecturers to develop the tutorial curriculum and obtain approval prior to implementation.',
+      'Collaborated with the team to translate the curriculum into structured learning modules and participant handbooks.',
+      'Established assessment criteria, completion requirements, and program guidelines to support program implementation and evaluation.',
+      'Developed the mentor guidebook, coordinated mentoring activities, designed participant assessment rubrics, and processed evaluation results to determine completion status and remedial needs.',
+      'Identified and contacted prospective speakers and developed Terms of Reference (TOR) to align session content with the curriculum and learning objectives.',
+      'Served as a mentor, facilitating learning activities, discussions, and active communication throughout the program.',
+    ],
+    outcomes: [],
+    tools: [
+      'Needs Analysis & Pre-Test',
+      'Curriculum Development',
+      'Learning Modules & Handbooks',
+      'Assessment Rubrics & Guidelines',
+      'TOR & Speaker Alignment',
+      'Mentoring & Facilitation',
+    ],
+    photos: [],
+    featured: true,
+  },
+  {
+    id: 'lmgi-national-webinar',
+    slotKey: 'project_lmgi_webinar',
+    category: 'Learning Design & L&D',
+    year: '2024',
+    role: 'Visual Learning Designer, Technical Ops & Session Facilitator',
+    title: 'National Webinar "Langkahku Menjadi Guru Inklusi (LMGI)"',
+    subtitle: 'Collaborative Initiative · PGSD UPI Cibiru Campus × Universitas Mulawarman',
+    summary:
+      'The National Webinar "Langkahku Menjadi Guru Inklusi (LMGI)" was a collaborative initiative between the Elementary School Teacher Education Department (PGSD), Universitas Pendidikan Indonesia (UPI) Cibiru Campus, and Universitas Mulawarman. Featuring experienced speakers in inclusive education, the webinar explored the theme “Accommodative Learning for Children with Special Needs in Promoting Inclusive Education and Differentiated Instruction.” The event aimed to broaden prospective educators\' understanding of designing accommodative, inclusive, and responsive learning experiences that address diverse student needs.',
+    roleTitle: 'Roles and Responsibilities',
+    roleItems: [
+      'Designed visual materials for webinar promotion and implementation, including promotional posters, participant and committee certificates, and virtual backgrounds.',
+      'Edited the event recap video to document and visually present the webinar activities.',
+      'Managed Zoom operations throughout the event, handling technical settings and ensuring smooth session delivery.',
+      'Facilitated the Q&A session by coordinating interactions between speakers and participants to maintain an organized and engaging discussion.',
+    ],
+    outcomes: [],
+    tools: [
+      'Inclusive Education & Differentiated Instruction',
+      'Canva Visual Design',
+      'CapCut Recap Video Editing',
+      'Zoom Event Operations',
+      'Q&A Facilitation',
+    ],
+    photos: [],
+    featured: true,
+  },
+  {
+    id: 'ppl-sdn-sukamenak-03',
+    slotKey: 'project_ppl_sukamenak',
+    category: 'Learning Design & L&D',
+    year: 'February 2025 – June 2025',
+    role: 'Instructional Designer, Pre-Service Teacher & Workshop Coordinator',
+    title: 'Teaching Practicum (PPL) – SDN Sukamenak 03',
+    subtitle: 'Pre-Service Teaching & Teacher Professional Development · 3 Classes (~120 Students)',
+    summary:
+      'A teaching practicum program designed to apply pre-service teaching competencies through the planning and delivery of instructional activities across three classes, involving approximately 120 students. The program also included teacher professional development through a workshop on the integration of digital learning media.',
+    roleTitle: 'Role & Responsibilities',
+    roleItems: [
+      'Designed learning activities aligned with instructional objectives, student characteristics, and individual learning needs.',
+      'Developed instructional plans, learning materials, and digital media to create engaging and interactive learning experiences.',
+      'Implemented lesson plans, managed classroom activities, and assessed student learning outcomes to inform instructional improvements.',
+      'Designed the workshop agenda and learning materials for a teacher professional development program on the use of digital media to support the implementation of deep learning* and coordinated its delivery in collaboration with the PPL team.',
+    ],
+    outcomes: [],
+    tools: [
+      'Instructional Planning',
+      'Digital Learning Media',
+      'Classroom Delivery & Assessment',
+      'Teacher Workshop Design',
+      'PPL Team Coordination',
+    ],
+    photos: [],
+    featured: true,
+  },
+  {
+    id: 'gerakan-indonesia-bersih',
+    slotKey: 'project_gerakan_indonesia_bersih',
+    category: 'Learning Design & L&D',
+    year: '2024',
+    role: 'Digital Learning Content Developer & Video Producer',
+    title: 'Gerakan Indonesia Bersih Campaign – Digital Educational Video',
+    subtitle: 'ICT & Learning Media Course · Public Educational Video Campaign',
+    summary:
+      'A digital educational media development project for the ICT and Learning Media course, addressing plastic waste issues through an educational campaign video published on YouTube.',
+    roleTitle: 'Roles',
+    roleItems: [
+      'Analyzed plastic waste issues in relation to the SDGs and identified public education needs.',
+      'Conducted field observations and interviews with a waste bank manager in Ujung Berung, Bandung, to inform content development.',
+      'Developed educational materials into an informative and context-based short video campaign.',
+      'Produced and published the video on YouTube as an educational medium to raise public awareness of waste management.',
+    ],
+    outcomes: [],
+    tools: [
+      'Needs Analysis & SDGs Alignment',
+      'Field Observation & Interview',
+      'Educational Video Scripting',
+      'Digital Media Production (YouTube)',
+    ],
+    photos: [],
+    featured: true,
+  },
+  {
+    id: 'academic-digital-learning-systems',
+    slotKey: 'project_digital_learning_systems',
+    category: 'Learning Design & L&D',
+    year: 'Academic Coursework',
+    role: 'Learning System Designer & Digital Media Developer',
+    title:
+      'Academic Projects – Digital Learning System Design & Digital Learning Management System Development',
+    subtitle:
+      'Coursework Portfolio · LMS, Educational RPG, Science Website, 3D AR & Stop-Motion Animation',
+    summary:
+      'Developed various digital learning systems and educational media as part of coursework in Digital Learning System Design and Digital Learning Management System Development. The projects encompassed the design of a Learning Management System (LMS), educational games, learning websites, Augmented Reality (AR)-based media, and educational animations to create interactive, innovative, and learner-centered learning experiences.',
+    roleTitle: 'Role',
+    roleItems: [
+      'Designed and developed an Unlocking You-themed Learning Management System (LMS) to help fifth-grade elementary school students explore their interests, talents, and personal potential through digital learning activities.',
+      'Designed game concepts, storylines, and gameplay mechanics for an educational Role-Playing Game (RPG) as an interactive learning medium.',
+      "Developed a science learning website integrating instructional materials and digital experiments to support students' understanding of scientific concepts.",
+      'Developed 3D Augmented Reality (AR)-based learning media to provide three-dimensional visualizations that support conceptual understanding.',
+      'Designed storyboards and produced stop-motion animations as engaging and communicative audiovisual learning media.',
+    ],
+    outcomes: [],
+    tools: [
+      'Learning Management System (LMS)',
+      'Educational RPG Design',
+      'Science Learning Website',
+      '3D Augmented Reality (AR)',
+      'Stop-Motion Animation',
+    ],
+    photos: [],
+    featured: true,
+  },
+  {
     id: 'jepara-storyline',
     slotKey: 'project_jepara',
-    category: 'Media & L&D',
+    category: 'Learning Design & L&D',
     year: '2026',
-    role: 'Instructional Designer & Design and Development (D&D) Researcher',
-    title: 'Pengembangan Media JEPARA Berbasis Articulate Storyline untuk Materi Pantun Kelas 5 SD',
-    subtitle: 'Tugas Akhir S1 PGSD UPI · Peran Instructional Designer & D&D Researcher',
+    role: 'Instructional Designer & D&D Researcher',
+    title:
+      'Development of JEPARA Learning Media Using Articulate Storyline for Grade 5 Elementary School Pantun Writing',
+    subtitle: 'Undergraduate Thesis · Primary School Teacher Education (PGSD), UPI',
     summary:
-      'Berperan sebagai Instructional Designer dan Design and Development (D&D) Researcher dalam merancang serta mengembangkan media pembelajaran interaktif JEPARA berbasis Articulate Storyline untuk materi pantun kelas 5 SD.',
-    methodology:
-      'Siklus penuh Design and Development (D&D): analisis kebutuhan peserta didik & kurikulum, perancangan storyboard & alur instruksional, pengembangan modul interaktif di Articulate Storyline, validasi ahli materi & media, hingga uji coba dan evaluasi efektivitas produk.',
-    outcomes: [
-      'Menghasilkan produk media e-learning interaktif JEPARA untuk materi pantun kelas 5 SD.',
-      'Melalui uji validasi ahli materi dan instructional design serta analisis data kelayakan produk.',
-      'Membuktikan kapabilitas penuh sebagai Instructional Designer dan Design & Development Researcher.',
+      'Development of JEPARA (Jejak Pantun Nusantara), an interactive learning medium built with Articulate Storyline to support pantun writing instruction for fifth-grade elementary school students. This project was part of the undergraduate thesis for the Primary School Teacher Education program at UPI, using a Design and Development (D&D) research approach.',
+    roleTitle: 'Role: Instructional Designer & D&D Researcher',
+    roleItems: [
+      "Analyzed students' learning needs and curriculum requirements as the foundation for learning media development.",
+      'Designed instructional flows, storyboards, and interactive learning activities aligned with learning objectives.',
+      'Developed digital learning media using Articulate Storyline, integrating instructional content, activities, and assessments.',
+      'Conducted expert validation of the learning materials, media, and language, and analyzed the results to evaluate product feasibility.',
+      'Implemented a media trial with fifth-grade elementary school students and evaluated its use in the learning process.',
     ],
-    tools: ['Articulate Storyline', 'Design & Development (D&D)', 'Instructional Design', 'Analisis Validasi Ahli'],
+    outcomes: [],
+    tools: [
+      'Articulate Storyline',
+      'Design & Development (D&D)',
+      'Instructional Design',
+      'Expert Validation & Trial Evaluation',
+    ],
     photos: [
       `${import.meta.env.BASE_URL}images/karya/jepara-1.jpg`,
       `${import.meta.env.BASE_URL}images/karya/jepara-2.jpg`,
@@ -147,20 +304,22 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'safetoon-ai',
     slotKey: 'project_safetoon',
-    category: 'Riset & Publikasi',
-    year: 'Juni 2026',
-    role: 'Inisiator Konsep & Penulis Esai Kolaboratif',
-    title: 'SafeToon AI: Komik Strip Interaktif Pencegahan Kekerasan Anak',
-    subtitle: 'Finalis & Peringkat 16 dari 147 Tim · Edudaytrich 2026 BEM SV IPB',
+    category: 'Leadership & Innovation',
+    year: 'June 2026',
+    role: 'Concept Initiator & Collaborative Essay Author',
+    title: 'SafeToon AI – Interactive Comic Strip for Child Abuse Prevention',
+    subtitle: 'Finalist & Ranked 16th out of 147 Teams · Edudaytrich 2026 BEM SV IPB',
     summary:
-      'Gagasan inovasi media edukasi digital berbentuk komik strip interaktif berbasis Artificial Intelligence untuk edukasi pencegahan kekerasan seksual pada anak usia sekolah dasar.',
-    methodology:
-      'Identifikasi isu krusial perlindungan anak, perancangan konsep pedagogis ramah anak, serta pemanfaatan Google AI Studio sebagai teknologi pendukung perancangan narasi visual dan alur interaktif.',
-    outcomes: [
-      'Menembus babak finalis dan meraih Peringkat ke-16 dari total 147 grup peserta tingkat nasional.',
-      'Mengintegrasikan teknologi AI generatif (Google AI Studio) ke dalam desain media pembelajaran preventif.',
+      'A digital educational media innovation project that developed an Artificial Intelligence (AI)-powered interactive comic strip to educate elementary school students about sexual violence prevention. The project was selected as a finalist and ranked 16th out of 147 teams in Edudaytrich 2026, organized by BEM SV IPB.',
+    roleTitle: 'Roles',
+    roleItems: [
+      'Identified child protection issues as the foundation for developing preventive educational media.',
+      'Designed child-friendly learning concepts and visual narratives tailored to elementary school students.',
+      'Utilized Google AI Studio to support the development of visual narratives and interactive storylines.',
+      'Developed a digital educational media concept that ranked 16th out of 147 teams in a national-level competition.',
     ],
-    tools: ['Google AI Studio', 'Instructional Storytelling', 'Penulisan Esai Ilmiah', 'Desain Konsep AI'],
+    outcomes: [],
+    tools: ['Google AI Studio', 'Instructional Storytelling', 'Scientific Essay Writing', 'AI Concept Design'],
     photos: [
       `${import.meta.env.BASE_URL}images/karya/safetoon-1.jpg`,
       `${import.meta.env.BASE_URL}images/karya/safetoon-2.jpg`,
@@ -172,46 +331,27 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'pkm-petualangan-nusa',
     slotKey: 'project_pkm',
-    category: 'Kepemimpinan & Inovasi',
-    year: 'Februari 2024',
-    role: 'Ketua Tim PKM-PM',
-    title: 'PKM-PM "Petualangan Nusa": Gim Edukatif Budaya Nusantara',
-    subtitle: 'Lolos Seleksi Tingkat Universitas UPI · Pengajuan Simbelmawa',
+    category: 'Leadership & Innovation',
+    year: 'February 2024',
+    role: 'Team Leader',
+    title: 'PKM-PM “Petualangan Nusa” – Educational Game for Cultural Learning',
+    subtitle: 'University-Level Selection Qualifier · Universitas Pendidikan Indonesia (Simbelmawa)',
     summary:
-      'Memimpin tim pengabdian masyarakat dalam mengidentifikasi masalah pembelajaran di sekolah dasar mitra dan merancang intervensi berupa permainan edukatif bertema kebangsaan.',
-    methodology:
-      'Asesmen kebutuhan mitra sekolah dasar, perumusan kerangka permainan edukatif "Petualangan Nusa: Eksplorasi Budaya Nusantara dalam Dunia Game", serta penyusunan proposal terstruktur.',
-    outcomes: [
-      'Berhasil lolos seleksi tingkat Universitas Pendidikan Indonesia dan melaju ke pengajuan Simbelmawa.',
-      'Mengasah kepemimpinan tim lintas peran, pengumpulan data lapangan, dan manajemen proyek sosial.',
+      'Development of an educational game concept centered on Indonesian cultural heritage, titled “Petualangan Nusa: Exploring Nusantara Culture Through Gaming,” as an innovative learning medium for elementary school students. The community engagement project passed the university-level selection at Universitas Pendidikan Indonesia and advanced to the Simbelmawa proposal submission stage.',
+    roleTitle: 'Role: Team Leader',
+    roleItems: [
+      'Led the team in identifying learning challenges and assessing educational needs at the partner elementary school.',
+      'Designed a gamified educational game concept integrating the exploration of Indonesian cultural heritage.',
+      'Coordinated data collection and concept development to support the preparation of the project proposal.',
+      'Led team collaboration and managed project development stages, resulting in successful selection at the university level.',
     ],
-    tools: ['Needs Assessment', 'Gamification Design', 'Project Leadership', 'Proposal Simbelmawa'],
+    outcomes: [],
+    tools: ['Needs Assessment', 'Gamification Design', 'Project Leadership', 'Proposal Development (Simbelmawa)'],
     photos: [
       `${import.meta.env.BASE_URL}images/karya/pkm-1.jpg`,
       `${import.meta.env.BASE_URL}images/karya/pkm-2.jpg`,
       `${import.meta.env.BASE_URL}images/karya/pkm-3.jpg`,
       `${import.meta.env.BASE_URL}images/karya/pkm-4.jpg`,
-    ],
-  },
-  {
-    id: 'jurnal-tashdiq',
-    slotKey: 'project_tashdiq',
-    category: 'Riset & Publikasi',
-    year: 'April 2024',
-    role: 'Penulis & Peneliti Kualitatif',
-    title: 'Publikasi Ilmiah: Pengaruh Westernisasi terhadap Gaya Hidup Remaja',
-    subtitle: 'Tashdiq: Jurnal Kajian Agama dan Dakwah, Vol. 3 Nomor 2 (2024)',
-    summary:
-      'Penelitian kualitatif yang membedah fenomena sosial pengaruh westernisasi pada remaja perkotaan dalam perspektif Islam, mulai dari pengumpulan data hingga publikasi jurnal ilmiah.',
-    methodology:
-      'Metode penelitian kualitatif melalui pengumpulan data angket, kajian fenomena sosial, analisis temuan secara sistematis, dan penulisan naskah akademik standar jurnal.',
-    outcomes: [
-      'Terbit resmi di Tashdiq: Jurnal Kajian Agama dan Dakwah Vol. 3 No. 2 (2024).',
-      'Membuktikan ketajaman riset, analisis data kualitatif, dan komunikasi tertulis profesional.',
-    ],
-    tools: ['Riset Kualitatif', 'Instrumen Angket', 'Analisis Sosial', 'Academic Writing'],
-    photos: [
-      `${import.meta.env.BASE_URL}portfolio-media/project_tashdiq_1796170165511_0.png`,
     ],
   },
 ];
@@ -222,14 +362,15 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
     slotKey: 'exp_bimba',
     kind: 'work',
     organization: 'Bimba Kidava Indonesia',
-    role: 'Freelance Guru Les Private',
-    period: 'Agustus 2026 – November 2026',
-    location: 'Kab. Bandung, Jawa Barat',
-    impactMetric: 'Pendekatan Montessori Personal',
+    role: 'Freelance Private Tutor',
+    period: 'August 2026 – November 2026',
+    location: 'Bandung Regency, West Java',
+    impactMetric: 'Montessori-Based Personalized Learning',
     highlights: [
-      'Melaksanakan pembelajaran privat bagi anak usia prasekolah dan SD dengan fokus Bahasa Inggris, calistung, mengaji, dan Matematika.',
-      'Menerapkan pendekatan Montessori serta menyesuaikan metode ajar dengan ritme, kebutuhan, dan profil perkembangan tiap peserta didik.',
-      'Berkontribusi langsung pada peningkatan keterampilan membaca, menulis, dan berhitung (literasi & numerasi dasar).',
+      "Delivered personalized tutoring for preschool and elementary school students, covering English, foundational literacy and numeracy (reading, writing, and mathematics), and Qur'an learning.",
+      "Applied Montessori-based approaches and adapted instructional methods to each child's learning pace, needs, and developmental profile.",
+      'Designed and developed customized learning materials and instructional media to support engaging, interactive, and developmentally appropriate learning experiences.',
+      "Supported the development of children's foundational literacy and numeracy skills through individualized instruction and learning activities.",
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/pengalaman/bimba-1.jpg`,
@@ -243,14 +384,14 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
     slotKey: 'exp_sukamenak',
     kind: 'work',
     organization: 'SDN Sukamenak 03',
-    role: 'Guru Praktikkan — Program Penguatan Profesional Kependidikan (P3K UPI)',
-    period: 'Februari 2025 – Juni 2025',
-    location: 'Kab. Bandung, Jawa Barat',
-    impactMetric: '3 Kelas (~120 Siswa) · OSN & Juara FLS2N',
+    role: 'Pre-Service Teacher — Teaching Practicum Program (P3K UPI)',
+    period: 'February 2025 – June 2025',
+    location: 'Bandung Regency, West Java',
+    impactMetric: '3 Classes (~120 Students) · OSN & FLS2N Winners',
     highlights: [
-      'Merencanakan dan mengeksekusi pembelajaran di 3 kelas (~120 siswa), mencakup penyusunan perangkat ajar, modul, dan media pembelajaran adaptif.',
-      'Membina persiapan siswa hingga melaju ke kompetisi OSN tingkat Kabupaten serta meraih gelar juara pada beberapa cabang perlombaan FLS2N.',
-      'Menata ulang dan merevitalisasi perpustakaan sekolah agar terstruktur dan kembali aktif digunakan sebagai pusat literasi siswa.',
+      'Planned and delivered classroom instruction across 3 classes (~120 students), including developing lesson plans, learning modules, and adaptive instructional media.',
+      'Coached students to advance to the district-level National Science Olympiad (OSN) and win awards across several National Student Art Festival & Competition (FLS2N) branches.',
+      'Reorganized and revitalized the school library to make it structured and actively utilized as a student literacy hub.',
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/pengalaman/sukamenak-1.jpg`,
@@ -263,15 +404,17 @@ export const WORK_EXPERIENCES: ExperienceItem[] = [
     id: 'smp-taruna-bakti',
     slotKey: 'exp_taruna_bakti',
     kind: 'work',
-    organization: 'SMP Taruna Bakti (Dikara Creative)',
-    role: 'Mentor Pekan Ramadhan',
-    period: 'Februari 2025 – Juni 2025',
-    location: 'Kota Bandung, Jawa Barat',
-    impactMetric: '3 Kelas Akhwat (~105 Siswi SMP)',
+    organization: 'SMP Taruna Bakti – Dikara Creative',
+    role: 'Ramadan Program Mentor',
+    period: 'February 2025 – June 2025',
+    location: 'Bandung City, West Java',
+    impactMetric: '',
+    projectOverview:
+      'An intensive Ramadan mentoring program for approximately 105 female junior high school students from grades 7, 8, and 9, organized into three mentoring groups. The program focused on strengthening Islamic knowledge through interactive learning and guidance.',
     highlights: [
-      'Mendampingi sekitar 105 siswi SMP lintas jenjang kelas 7, 8, dan 9 yang terbagi dalam 3 kelas akhwat selama program intensif Pekan Ramadhan.',
-      'Membimbing praktik membaca Al-Qur’an, makharijul huruf, ilmu tajwid, sejarah Islam, fikih, dan akidah akhlak secara interaktif.',
-      'Meningkatkan kepercayaan diri dan pemahaman keislaman peserta melalui fasilitasi kelompok yang komunikatif.',
+      'Facilitated mentoring sessions for approximately 105 junior high school students across three grade levels and three groups.',
+      "Guided students in Qur'an recitation, Arabic pronunciation (Makharijul Huruf), Tajweed, Islamic history, Fiqh, and Islamic values and character education through interactive learning approaches.",
+      'Encouraged student participation, confidence, and understanding through mentoring and engaging group discussions.',
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/pengalaman/taruna-bakti-1.jpg`,
@@ -287,15 +430,17 @@ export const ORGANIZATIONS: ExperienceItem[] = [
     id: 'tutorial-pai-kadep',
     slotKey: 'org_tutorial_kadep',
     kind: 'organization',
-    organization: 'Tutorial PAI UPI Kampus Cibiru',
-    role: 'Ketua Departemen Kaderisasi',
+    organization: 'Tutorial PAI – UPI Cibiru Campus',
+    role: 'Head of Cadre Development Department',
     period: '2024 – 2025',
-    location: 'UPI Kampus Cibiru',
-    impactMetric: 'Manajemen Program Kaderisasi Berjenjang',
+    location: 'UPI Cibiru Campus',
+    impactMetric: '',
+    projectOverview:
+      "A structured cadre development program designed to strengthen members' leadership, character, and organizational capabilities through systematic and continuous training and development initiatives.",
     highlights: [
-      'Memimpin perencanaan dan pelaksanaan program kaderisasi yang sistematis, berjenjang, dan berkelanjutan.',
-      'Merancang kurikulum pelatihan kepemimpinan, penguatan karakter, serta pengembangan kapasitas bagi anggota baru dan pengurus.',
-      'Mengoordinasikan tim departemen untuk memastikan target pengembangan kompetensi anggota tercapai tepat sasaran.',
+      'Led the planning and implementation of structured, progressive, and sustainable cadre development programs.',
+      'Designed training curricula covering leadership development, character building, and capacity development for new members and organizational committee members.',
+      "Coordinated the department team in managing development programs and ensuring that activities aligned with members' competency development objectives.",
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/organisasi/tutorial-kadep-1.jpg`,
@@ -308,15 +453,15 @@ export const ORGANIZATIONS: ExperienceItem[] = [
     id: 'ldk-ukdm',
     slotKey: 'org_ldk_ukdm',
     kind: 'organization',
-    organization: 'LDK UKDM UPI Kampus Cibiru',
-    role: 'Staff Departemen Kaderisasi — Penerima Penghargaan Staff Terbaik (Jan 2025)',
+    organization: 'LDK UKDM UPI Cibiru Campus',
+    role: 'Staff Member, Cadre Development Department – Best Staff Award (January 2025)',
     period: '2024 – 2025',
-    location: 'UPI Kampus Cibiru',
-    impactMetric: 'Staff Departemen Kaderisasi Terbaik',
+    location: 'UPI Cibiru Campus',
+    impactMetric: '',
     highlights: [
-      'Berkontribusi dalam perencanaan dan pelaksanaan program kaderisasi untuk pembinaan dan pengembangan kapasitas anggota organisasi.',
-      'Merancang dan mengeksekusi rangkaian program pengembangan SDM organisasi: Sekolah Mentor, Training of Muslim Revolution (TMR), Upgrading, Lembar Amalan, dan Sharing Voice.',
-      'Mendukung pengembangan kompetensi serta diakui sebagai Staff Departemen Kaderisasi Terbaik (Januari 2025).',
+      "Contributed to the planning and implementation of cadre development programs to strengthen organizational members' capabilities and competencies.",
+      'Designed and implemented various member development programs, including Sekolah Mentor, Training of Muslim Revolution (TMR), Upgrading, Lembar Amalan, and Sharing Voice.',
+      'Supported the coordination and execution of organizational development programs and received the Best Staff Award from the Cadre Development Department in January 2025.',
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/organisasi/ldk-ukdm-1.jpg`,
@@ -330,14 +475,14 @@ export const ORGANIZATIONS: ExperienceItem[] = [
     slotKey: 'org_tutorial_bina',
     kind: 'organization',
     organization: 'Tutorial PAI UPI Kampus Cibiru',
-    role: 'Staff Departemen Bina Tutor Reguler',
+    role: 'Staff Member, Regular Tutor Development Division',
     period: '2023 – 2024',
-    location: 'UPI Kampus Cibiru',
-    impactMetric: 'Panduan, Database & Evaluasi Program',
+    location: 'UPI Cibiru Campus',
+    impactMetric: 'Program Guidelines, Database Management & Evaluation',
     highlights: [
-      'Menyusun panduan kegiatan (handbook) dan mendukung perencanaan program pembinaan calon mentor secara terstruktur.',
-      'Mengelola pendataan peserta, koordinasi dengan pihak eksternal, serta kebutuhan administrasi program pembinaan.',
-      'Melaksanakan pemantauan dan evaluasi (M&E) program untuk memastikan kegiatan pembinaan berjalan sesuai tujuan.',
+      'Developed program handbooks and supported the planning of structured development programs for prospective mentors.',
+      'Managed participant records, coordinated with external stakeholders, and handled administrative requirements for mentor development programs.',
+      'Conducted program monitoring and evaluation (M&E) to ensure that development activities were implemented in line with established objectives.',
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/organisasi/tutorial-bina-1.jpg`,
@@ -350,15 +495,15 @@ export const ORGANIZATIONS: ExperienceItem[] = [
     id: 'gen-salima',
     slotKey: 'org_gen_salima',
     kind: 'organization',
-    organization: 'Komunitas Gen Salima',
-    role: 'Divisi Lomba — Sukarelawan Semarak Kemerdekaan',
+    organization: 'Gen Salima Community',
+    role: 'Competition Division — Independence Day Celebration Volunteer',
     period: '2024',
-    location: 'Panti Asuhan Yatim Dhuafa Insan Kamil',
-    impactMetric: '~40 Anak Peserta Didampingi',
+    location: 'Insan Kamil Orphanage',
+    impactMetric: '~40 Children Guided',
     highlights: [
-      'Merancang konsep dan alur perlombaan kreatif dalam kegiatan Semarak Kemerdekaan yang diikuti sekitar 40 anak Panti Sosial Asuhan Anak Yatim Dhuafa Insan Kamil.',
-      'Mengoordinasikan persiapan dan pelaksanaan berbagai perlombaan agar kegiatan berjalan terstruktur, interaktif, dan menyenangkan.',
-      'Menciptakan suasana kegiatan yang partisipatif sehingga anak-anak merasakan kebersamaan serta antusias mengikuti rangkaian perlombaan.',
+      'Designed creative competition concepts and event flows for the Independence Day celebration (Semarak Kemerdekaan) attended by approximately 40 children from Insan Kamil Orphanage.',
+      'Coordinated the preparation and execution of various competitions to ensure structured, interactive, and enjoyable activities.',
+      'Created a participatory atmosphere so the children experienced a strong sense of togetherness and enthusiastically joined the competition series.',
     ],
     photos: [
       `${import.meta.env.BASE_URL}images/organisasi/gen-salima-1.jpg`,
@@ -376,9 +521,9 @@ export const CERTIFICATIONS: CertificationItem[] = [
     name: 'Microsoft Certified Educator (MCE)',
     issuer: 'Microsoft',
     year: '2026',
-    score: 'Skor 913',
+    score: 'Score 913',
     credentialDetail:
-      'Sertifikasi kompetensi global dalam merancang pengalaman belajar abad ke-21 yang mengintegrasikan teknologi dan kolaborasi.',
+      'Global competency certification in designing 21st-century learning experiences that integrate technology and collaboration.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/mce.jpg`],
   },
   {
@@ -387,45 +532,45 @@ export const CERTIFICATIONS: CertificationItem[] = [
     name: 'IC3 Digital Literacy Certification',
     issuer: 'Certiport',
     year: '2024',
-    score: 'Skor 753',
+    score: 'Score 753',
     credentialDetail:
-      'Validasi standar internasional literasi komputer, manajemen informasi digital, produktivitas aplikasi, dan keamanan daring.',
+      'International standard validation of computer literacy, digital information management, application productivity, and online safety.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/ic3.jpg`],
   },
   {
     id: 'ptesol',
     slotKey: 'cert_ptesol',
     name: 'PTESOL (Proficiency Test of English to Speakers of Other Languages)',
-    issuer: 'Balai Bahasa UPI',
+    issuer: 'UPI Language Center (Balai Bahasa UPI)',
     year: '2026',
-    score: 'Skor 470',
+    score: 'Score 470',
     credentialDetail:
-      'Sertifikasi kemahiran bahasa Inggris akademik dan profesional dari Balai Bahasa Universitas Pendidikan Indonesia.',
+      'Academic and professional English language proficiency certification from Universitas Pendidikan Indonesia Language Center.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/sertifikasi/ptesol.jpg`],
   },
 ];
 
 export const CAPABILITY_PILLARS = [
   {
-    title: 'Learning & Development (L&D)',
+    title: 'Learning Design & L&D',
     items: [
-      'Training Needs Analysis & Skill Gap Analysis',
-      'Perancangan People Development Plan (PDP)',
-      'Training Program, Mentoring & Coaching Flow',
-      'Curriculum & Syllabus Development',
-      'Pengelolaan Learning Management System (LMS)',
-      'Evaluasi Efektivitas Pelatihan & Kinerja',
+      'Needs Analysis, Baseline Pre-Test & Skill Gap Mapping',
+      'Curriculum, Program Framework & Syllabus Development',
+      'Learning Modules, Participant Handbooks & Mentor Guidebooks',
+      'Assessment Criteria, Rubrics & Remedial Evaluation',
+      'Speaker Alignment (TOR), Mentoring & Program Coordination',
+      'Learning Management System (LMS) Management',
     ],
   },
   {
     title: 'Research, Media & Digital Fluency',
     items: [
-      'Metode Riset Design and Development (D&D)',
+      'Design and Development (D&D) Research Methodology',
       'Articulate Storyline Interactive E-Learning',
       'Canva for Design (Branding, Video & Presentation)',
-      'Google AI Studio & AI untuk Tenaga Pendidik',
-      'Data Analysis Fundamental & Microsoft Excel/Word',
-      'Video Editing, Desain Grafis & Dokumentasi Ilmiah',
+      'Google AI Studio & AI for Educators',
+      'Data Analysis Fundamentals & Microsoft Excel/Word',
+      'Video Editing, Graphic Design & Scientific Documentation',
     ],
   },
 ];
@@ -475,21 +620,21 @@ export const SOFTWARE_SKILLS: SoftwareSkillItem[] = [
 ];
 
 export const CAPABILITY_ITEM_LOGOS: Record<string, { name: string; logoSrc: string }[]> = {
-  'Pengelolaan Learning Management System (LMS)': [
+  'Learning Management System (LMS) Management': [
     { name: 'Learning Management System (LMS)', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-lms.svg` },
   ],
   'Canva for Design (Branding, Video & Presentation)': [
     { name: 'Canva', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-canva.svg` },
   ],
-  'Google AI Studio & AI untuk Tenaga Pendidik': [
+  'Google AI Studio & AI for Educators': [
     { name: 'Google AI Studio', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-google-ai-studio.svg` },
     { name: 'Microsoft Office & AI', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-office.svg` },
   ],
-  'Data Analysis Fundamental & Microsoft Excel/Word': [
+  'Data Analysis Fundamentals & Microsoft Excel/Word': [
     { name: 'Microsoft Excel', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-excel.svg` },
     { name: 'Microsoft Word', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-microsoft-word.svg` },
   ],
-  'Video Editing, Desain Grafis & Dokumentasi Ilmiah': [
+  'Video Editing, Graphic Design & Scientific Documentation': [
     { name: 'CapCut', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-capcut.svg` },
     { name: 'Canva', logoSrc: `${import.meta.env.BASE_URL}portfolio-media/logo-canva.svg` },
   ],
@@ -499,12 +644,12 @@ export const TRAININGS: TrainingItem[] = [
   {
     id: 'train-epd',
     slotKey: 'train_epd',
-    title: 'Kinerja dan Pengembangan Karyawan (Employee Performance & Development)',
+    title: 'Employee Performance and Development',
     provider: 'MySkill',
     year: '2026',
-    category: 'Metodologi L&D',
+    category: 'L&D Methodology',
     detail:
-      'Penyusunan target & penilaian kinerja SDM, Skill Gap Analysis, People Development Plan, mentoring, coaching, serta evaluasi program pelatihan.',
+      'Setting employee performance targets and evaluations, Skill Gap Analysis, People Development Plans, mentoring, coaching, and training program evaluation.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/epd.jpg`],
   },
   {
@@ -513,20 +658,20 @@ export const TRAININGS: TrainingItem[] = [
     title: 'Canva for Design',
     provider: 'MySkill / Keahlian Saya',
     year: '2026',
-    category: 'Desain Media',
+    category: 'Media Design',
     detail:
-      'Penguasaan desain visual untuk branding, presentasi, video, whiteboard, dokumen, serta materi pelatihan audio-visual.',
+      'Visual design mastery for branding, presentations, videos, whiteboards, documents, and audio-visual training materials.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/canva.jpg`],
   },
   {
     id: 'train-data-analysis',
     slotKey: 'train_data_analysis',
-    title: 'Data Analysis Fundamental',
+    title: 'Data Analysis Fundamentals',
     provider: 'MySkill',
     year: '2026',
-    category: 'Analisis Data',
+    category: 'Data Analysis',
     detail:
-      'Pengolahan, interpretasi, dan visualisasi data dasar untuk mendukung evaluasi program dan pengambilan keputusan berbasis bukti.',
+      'Foundational data processing, interpretation, and visualization to support program evaluation and evidence-based decision-making.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/data-analysis.jpg`],
   },
   {
@@ -535,9 +680,9 @@ export const TRAININGS: TrainingItem[] = [
     title: 'Microsoft Word',
     provider: 'MySkill',
     year: '2026',
-    category: 'Administrasi Dokumen',
+    category: 'Document Administration',
     detail:
-      'Penyusunan dokumen terstruktur, tata letak profesional, sitasi/referensi otomatis, dan pembuatan laporan kerja standar industri.',
+      'Structured document creation, professional formatting, automated citations/references, and industry-standard work reports.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-word.jpg`],
   },
   {
@@ -546,20 +691,20 @@ export const TRAININGS: TrainingItem[] = [
     title: 'Microsoft Excel Basic',
     provider: 'MySkill',
     year: '2026',
-    category: 'Administrasi & Olah Data',
+    category: 'Administration & Data Processing',
     detail:
-      'Pengelolaan spreadsheet, rumus dasar, fungsi logika, dan pembuatan tabel pelaporan yang rapi serta akurat.',
+      'Spreadsheet management, foundational formulas, logical functions, and structured, accurate reporting tables.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-excel.jpg`],
   },
   {
     id: 'train-hp-leadership',
     slotKey: 'train_hp_leadership',
-    title: 'Pelatihan Kepemimpinan yang Efektif',
+    title: 'Effective Leadership Training',
     provider: 'HP Foundation (HP LIFE)',
     year: '2026',
-    category: 'Kepemimpinan',
+    category: 'Leadership',
     detail:
-      'Strategi kepemimpinan beretika, komunikasi tim yang efektif, serta pengelolaan tanggung jawab guna mencapai target bersama.',
+      'Ethical leadership strategies, effective team communication, and responsibility management to achieve shared goals.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/hp-leadership.jpg`],
   },
   {
@@ -568,30 +713,30 @@ export const TRAININGS: TrainingItem[] = [
     title: '21st Century Learning Design',
     provider: 'Microsoft',
     year: '2026',
-    category: 'Training · Desain Pembelajaran Abad 21',
+    category: 'Training · 21st Century Learning Design',
     detail:
-      'Perancangan pembelajaran kolaboratif abad ke-21 yang mengintegrasikan konstruksi pengetahuan, pemecahan masalah dunia nyata, komunikasi terampil, serta pemanfaatan TIK.',
+      'Designing collaborative 21st-century learning experiences integrating knowledge construction, real-world problem solving, skilled communication, and ICT integration.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-21cld.jpg`],
   },
   {
     id: 'train-plan-ai',
     slotKey: 'train_plan_ai',
-    title: 'Berinovasi dengan AI',
+    title: 'Innovating with AI',
     provider: 'Plan Indonesia',
     year: '2026',
-    category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
+    category: 'Information & Communication Technology Sub-Vocational Track',
     detail:
-      'Pemanfaatan kecerdasan buatan untuk inovasi pembelajaran dan produktivitas kerja pada sub kejuruan Teknologi Informasi dan Komunikasi.',
+      'Leveraging artificial intelligence for learning innovation and work productivity in the Information and Communication Technology track.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/plan-ai.jpg`],
   },
   {
     id: 'train-toefl',
     slotKey: 'train_toefl',
     title: 'Short Course TOEFL Preparation',
-    provider: 'Balai Bahasa UPI',
+    provider: 'UPI Language Center (Balai Bahasa UPI)',
     year: '2026',
-    category: 'Bahasa Inggris',
-    detail: 'Penguatan pemahaman bacaan, struktur akademik, dan komunikasi bahasa Inggris profesional.',
+    category: 'English Language',
+    detail: 'Strengthening reading comprehension, academic structure, and professional English communication.',
     certificateSlots: 2,
     certificatePhotos: [
       `${import.meta.env.BASE_URL}images/pelatihan/toefl-1.jpg`,
@@ -601,34 +746,34 @@ export const TRAININGS: TrainingItem[] = [
   {
     id: 'train-ms-ai',
     slotKey: 'train_ms_ai',
-    title: 'Artificial Intelligence untuk Tenaga Pendidik & AI Microsoft Elevate',
+    title: 'Artificial Intelligence for Educators & Microsoft Elevate AI',
     provider: 'Microsoft',
     year: '2026',
-    category: 'AI & Pedagogi Abad 21',
+    category: 'AI & 21st Century Pedagogy',
     detail:
-      'Pemanfaatan kecerdasan buatan yang etis dan efektif untuk merancang pembelajaran abad ke-21 dan produktivitas materi ajar.',
+      'Ethical and effective use of artificial intelligence to design 21st-century learning and enhance instructional material productivity.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/ms-ai.jpg`],
   },
   {
     id: 'train-hp-website',
     slotKey: 'train_hp_website',
-    title: 'Situs Web Bisnis yang Efektif',
+    title: 'Effective Business Websites',
     provider: 'HP Foundation (HP LIFE)',
     year: '2026',
-    category: 'Digital & Komunikasi',
+    category: 'Digital & Communication',
     detail:
-      'Perancangan struktur konten, pengalaman pengguna, dan indikator kinerja untuk membangun situs web yang komunikatif dan efektif.',
+      'Designing content structure, user experience, and performance indicators to build communicative and effective websites.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/hp-website.jpg`],
   },
   {
     id: 'train-jida-cyber',
     slotKey: 'train_jida_cyber',
-    title: 'Jabar Istimewa Digital Academy 2025 – Kelas Computer Network and Cybersecurity',
+    title: 'Jabar Istimewa Digital Academy 2025 – Computer Network and Cybersecurity',
     provider: 'Jabar Istimewa Digital Academy',
     year: '2025',
-    category: 'Sub Kejuruan Teknologi Informasi dan Komunikasi',
+    category: 'Information & Communication Technology Sub-Vocational Track',
     detail:
-      'Penguatan kompetensi jaringan komputer (computer network) dan keamanan siber (cybersecurity) pada sub kejuruan Teknologi Informasi dan Komunikasi.',
+      'Strengthening competencies in computer networks and cybersecurity within the Information and Communication Technology track.',
     certificatePhotos: [`${import.meta.env.BASE_URL}images/pelatihan/jida-cyber.jpg`],
   },
 ];
@@ -636,26 +781,26 @@ export const TRAININGS: TrainingItem[] = [
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'ach-pkm-pm',
-    title: 'PKM-PM (Program Kreativitas Mahasiswa Pengabdian kepada Masyarakat) Lolos Seleksi Tingkat Universitas',
-    organizer: 'Universitas Pendidikan Indonesia Kampus Cibiru',
+    title: 'PKM-PM (Student Creativity Program – Community Service) University-Level Selection Qualifier',
+    organizer: 'Universitas Pendidikan Indonesia, Cibiru Campus',
     year: '2024',
   },
   {
     id: 'ach-tashdiq',
-    title: 'Publikasi Artikel Ilmiah',
+    title: 'Scientific Journal Publication',
     organizer: 'Tashdiq: Jurnal Kajian Agama dan Dakwah',
     year: '2024',
   },
   {
     id: 'ach-staff-terbaik',
-    title: 'Staff Departemen Kaderisasi Terbaik',
-    organizer: 'LDK UKDM UPI Kampus Cibiru',
+    title: 'Best Cadre Development Department Staff Award',
+    organizer: 'LDK UKDM UPI Cibiru Campus',
     year: '2025',
   },
   {
     id: 'ach-edudaytrich',
-    title: 'Peringkat ke-16 Lomba Esai Lomba Edudaytrich 2026',
-    organizer: 'Departemen Akademik dan Prestasi BEM SV IPB University',
+    title: '16th Place in Essay Competition — Edudaytrich 2026',
+    organizer: 'Department of Academics & Achievement, BEM SV IPB University',
     year: '2026',
   },
 ];

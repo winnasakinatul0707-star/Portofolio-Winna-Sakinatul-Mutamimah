@@ -45,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between py-2">
+          <div className="lg:col-span-7 flex flex-col justify-center py-2">
             <div>
               <p className="font-display text-sm md:text-[15px] font-semibold text-[#B81440] tracking-wide mb-4 pl-3.5 border-l-4 border-[#D42252]">
                 {PROFILE.kicker}
@@ -61,61 +61,51 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </em>
               </h1>
 
-              <p className="text-base md:text-[17px] text-[#3B1F25] leading-[1.78] max-w-[66ch] mb-8">
+              <p className="text-base md:text-[17px] text-[#3B1F25] leading-[1.78] max-w-[66ch]">
                 {PROFILE.lead}
               </p>
             </div>
 
-            <div>
-              {import.meta.env.DEV && (
-                <div className="flex flex-wrap items-center gap-3.5 mb-6">
-                  {canEdit && (
-                    <button
-                      type="button"
-                      onClick={onToggleEditMode}
-                      className={`inline-flex items-center gap-2 px-5 py-3 font-display text-sm font-semibold rounded-md border transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                        isEditMode
-                          ? 'bg-[#C81E4B] text-white border-[#C81E4B] shadow-sm'
-                          : 'bg-white text-[#2B1115] border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B]'
-                      }`}
-                    >
-                      <Camera className="w-4 h-4" />
-                      <span>{isEditMode ? 'Selesai Unggah Foto' : 'Kelola & Unggah Foto'}</span>
-                    </button>
-                  )}
-
+            {import.meta.env.DEV && (
+              <div className="flex flex-wrap items-center gap-3.5 mt-8">
+                {canEdit && (
                   <button
                     type="button"
-                    onClick={onTogglePublishedPreview}
-                    className={`inline-flex items-center gap-2 px-4 py-3 font-display text-sm font-semibold rounded-md border transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isPublishedPreview
-                        ? 'bg-[#330D17] text-[#FFF7F9] border-[#330D17]'
-                        : 'bg-[#FDE8EE] text-[#9E1437] border-[#F4B6C7] hover:border-[#C81E4B] hover:bg-[#FAD4DF]'
+                    onClick={onToggleEditMode}
+                    className={`inline-flex items-center gap-2 px-5 py-3 font-display text-sm font-semibold rounded-md border transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                      isEditMode
+                        ? 'bg-[#C81E4B] text-white border-[#C81E4B] shadow-sm'
+                        : 'bg-white text-[#2B1115] border-[#F2C6D2] hover:border-[#C81E4B] hover:text-[#C81E4B]'
                     }`}
                   >
-                    {isPublishedPreview ? (
-                      <>
-                        <Pencil className="w-4 h-4" />
-                        <span>Kembali ke Mode Edit</span>
-                      </>
-                    ) : (
-                      <>
-                        <Eye className="w-4 h-4" />
-                        <span>Pratinjau Publish</span>
-                      </>
-                    )}
+                    <Camera className="w-4 h-4" />
+                    <span>{isEditMode ? 'Done Uploading Photos' : 'Manage & Upload Photos'}</span>
                   </button>
-                </div>
-              )}
+                )}
 
-              <div className="pt-5 border-t border-[#F2C6D2] flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-[#6B3B45]">
-                <span>Target Peran: Learning &amp; Development (L&amp;D)</span>
-                <span aria-hidden="true" className="text-[#D42252]">·</span>
-                <span>Instructional Designer</span>
-                <span aria-hidden="true" className="text-[#D42252]">·</span>
-                <span>Design &amp; Development (D&amp;D) Researcher</span>
+                <button
+                  type="button"
+                  onClick={onTogglePublishedPreview}
+                  className={`inline-flex items-center gap-2 px-4 py-3 font-display text-sm font-semibold rounded-md border transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    isPublishedPreview
+                      ? 'bg-[#330D17] text-[#FFF7F9] border-[#330D17]'
+                      : 'bg-[#FDE8EE] text-[#9E1437] border-[#F4B6C7] hover:border-[#C81E4B] hover:bg-[#FAD4DF]'
+                  }`}
+                >
+                  {isPublishedPreview ? (
+                    <>
+                      <Pencil className="w-4 h-4" />
+                      <span>Back to Edit Mode</span>
+                    </>
+                  ) : (
+                    <>
+                      <Eye className="w-4 h-4" />
+                      <span>Publish Preview</span>
+                    </>
+                  )}
+                </button>
               </div>
-            </div>
+            )}
           </div>
 
           <div className="lg:col-span-5 flex flex-col">
@@ -126,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 accept="image/*"
                 onChange={handleFileChange}
                 className="hidden"
-                aria-label="Unggah foto profil"
+                aria-label="Upload profile photo"
               />
             )}
 
@@ -139,7 +129,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onClick={() =>
                     onOpenLightbox({
                       title: PROFILE.name,
-                      subtitle: 'Foto Profil Profesional',
+                      subtitle: 'Professional Profile Photo',
                       type: 'image',
                       src: withBaseUrl(portraitMedia.dataUrl),
                       caption: portraitMedia.caption,
@@ -156,7 +146,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     {PROFILE.name}
                   </p>
                   <p className="text-sm font-medium text-[#FF9EB7] mt-1">
-                    S1 PGSD UPI · IPK 3,70 (Predikat Pujian)
+                    Bachelor of PGSD UPI · GPA 3.70 (Cum Laude)
                   </p>
                 </div>
 
@@ -168,13 +158,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 font-display text-sm font-semibold bg-white text-[#2B1115] hover:bg-[#FDE8EE] rounded-md shadow-md cursor-pointer"
                     >
                       <Camera className="w-4 h-4 text-[#C81E4B]" />
-                      <span>Ganti Foto</span>
+                      <span>Change Photo</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteMedia(portraitMedia.id)}
                       className="inline-flex items-center justify-center w-9 h-9 bg-[#C81E4B] text-white hover:bg-[#9E1437] rounded-md shadow-md cursor-pointer"
-                      aria-label="Hapus foto profil"
+                      aria-label="Delete profile photo"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -186,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-display text-sm text-[#FFB3C6] tracking-wide">
-                      Arsip Profil Terverifikasi
+                      Verified Profile Archive
                     </p>
                     <p className="font-display text-3xl font-bold mt-1 tracking-tight text-white">
                       {PROFILE.monogram}
@@ -200,22 +190,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       className="inline-flex items-center gap-2 px-4 py-2 font-display text-sm font-semibold bg-[#D42252] text-white hover:bg-[#B81440] rounded-md transition-colors cursor-pointer"
                     >
                       <Camera className="w-4 h-4" />
-                      <span>Unggah Foto Profil</span>
+                      <span>Upload Profile Photo</span>
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() =>
                         onOpenLightbox({
-                          title: 'Profil Terverifikasi SIAPkerja Kemnaker ProHub',
-                          subtitle: 'Bukti Rekam Jejak Resmi & Skor Sertifikasi',
+                          title: 'Verified Profile — SIAPkerja Kemnaker ProHub',
+                          subtitle: 'Official Track Record & Certification Scores',
                           type: 'image',
                           src: withBaseUrl(PROFILE.siapKerjaImgPath),
                         })
                       }
                       className="inline-flex items-center gap-1.5 font-display text-sm font-medium text-[#FFF7F9] hover:text-[#FFB3C6] underline underline-offset-4 transition-colors cursor-pointer"
                     >
-                      <span>Lihat Profil SIAPkerja</span>
+                      <span>View SIAPkerja Profile</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </button>
                   )}
@@ -223,7 +213,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 <div className="my-auto py-8 border-y border-white/15 space-y-5">
                   <div>
-                    <p className="text-sm text-[#FFB3C6] mb-1">Kandidat</p>
+                    <p className="text-sm text-[#FFB3C6] mb-1">Candidate</p>
                     <p className="font-display text-3xl md:text-4xl font-bold leading-tight text-white">
                       {PROFILE.name}
                     </p>
@@ -231,13 +221,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                   <div className="grid grid-cols-2 gap-4 pt-2">
                     <div>
-                      <p className="text-sm text-[#FFB3C6]">Institusi</p>
+                      <p className="text-sm text-[#FFB3C6]">Institution</p>
                       <p className="text-[15px] font-medium text-white mt-0.5">
                         Universitas Pendidikan Indonesia
                       </p>
                     </div>
                     <div>
-                      <p className="text-sm text-[#FFB3C6]">Skor Global</p>
+                      <p className="text-sm text-[#FFB3C6]">Global Scores</p>
                       <p className="text-[15px] font-mono-tabular font-medium text-white mt-0.5">
                         MCE 913 · IC3 753
                       </p>
@@ -250,8 +240,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     <CheckCircle2 className="w-4 h-4 text-[#FFB3C6] shrink-0" />
                     <span>
                       {canEdit
-                        ? 'Siap untuk foto profesional Anda di Mode Unggah'
-                        : 'Profil terverifikasi SIAPkerja Kemnaker ProHub'}
+                        ? 'Ready for your professional photo in Upload Mode'
+                        : 'Verified SIAPkerja Kemnaker ProHub profile'}
                     </span>
                   </div>
                   {canEdit && !isEditMode && (
@@ -260,7 +250,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       onClick={() => fileInputRef.current?.click()}
                       className="font-display text-sm font-semibold text-[#FFB3C6] hover:text-white underline underline-offset-4 shrink-0 cursor-pointer"
                     >
-                      Pasang Foto
+                      Set Photo
                     </button>
                   )}
                 </div>
@@ -289,19 +279,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="animate-marquee font-display text-sm font-medium tracking-wide text-white">
           {[0, 1].map((loopIdx) => (
             <div key={loopIdx} className="flex items-center gap-8 px-4 whitespace-nowrap">
-              <span>Instructional Design (Articulate Storyline)</span>
+              <span>Learning Design Generalist</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>Design &amp; Development (D&amp;D) Research</span>
+              <span>Needs Analysis &amp; Curriculum Mapping</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>Skill Gap Analysis &amp; People Development Plan</span>
+              <span>Learning Modules, Handbooks &amp; Assessment Rubrics</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>Microsoft Certified Educator (Skor 913)</span>
+              <span>Instructional Design &amp; D&amp;D Research</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>IC3 Digital Literacy (Skor 753)</span>
+              <span>Microsoft Certified Educator (Score 913)</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>Finalis Edudaytrich 2026 IPB (16/147 Tim)</span>
+              <span>IC3 Digital Literacy (Score 753)</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
-              <span>Staff Departemen Kaderisasi Terbaik</span>
+              <span>Edudaytrich 2026 IPB Finalist (16/147 Teams)</span>
+              <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
+              <span>Best Cadre Development Staff Award</span>
               <span aria-hidden="true" className="text-[#FFD1DE]">·</span>
             </div>
           ))}

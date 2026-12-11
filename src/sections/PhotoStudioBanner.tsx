@@ -24,10 +24,10 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
       <div className="max-w-[1200px] mx-auto px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <p className="font-display text-sm font-semibold text-[#FF9EB7]">
-            Mode Studio &amp; Unggah Foto ({mediaItems.length} foto siap ikut ter-deploy)
+            Studio &amp; Photo Upload Mode ({mediaItems.length} photos ready for deployment)
           </p>
           <p className="text-sm text-[#FFE4EC] mt-0.5 leading-relaxed">
-            Semua foto yang Anda unggah di sini otomatis disimpan ke proyek agar ikut terbawa saat website di-publish. Setelah di-publish, seluruh tombol edit dikunci dan pengunjung tidak dapat mengunduh foto.
+            All photos uploaded here are automatically saved to the project so they remain attached when published. After publishing, edit controls are locked and visitors cannot download photos.
           </p>
         </div>
 
@@ -39,7 +39,7 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-40 text-white rounded-md transition-colors cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
           >
             <Download className="w-4 h-4" />
-            <span>Ekspor Cadangan (.json)</span>
+            <span>Export Backup (.json)</span>
           </button>
 
           <input
@@ -61,7 +61,7 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium bg-white/10 hover:bg-white/20 text-white rounded-md transition-colors cursor-pointer whitespace-nowrap"
           >
             <Upload className="w-4 h-4" />
-            <span>Impor Cadangan</span>
+            <span>Import Backup</span>
           </button>
 
           {mediaItems.length > 0 && (
@@ -71,7 +71,7 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium bg-[#B81D43] hover:bg-[#9E1437] text-white rounded-md transition-colors cursor-pointer whitespace-nowrap"
             >
               <RotateCcw className="w-4 h-4" />
-              <span>Reset Foto</span>
+              <span>Reset Photos</span>
             </button>
           )}
 
@@ -81,7 +81,7 @@ export const PhotoStudioBanner: React.FC<PhotoStudioBannerProps> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-semibold bg-white text-[#2B1410] hover:bg-[#F8E8EC] rounded-md transition-colors cursor-pointer whitespace-nowrap"
           >
             <X className="w-4 h-4" />
-            <span>Selesai</span>
+            <span>Done</span>
           </button>
         </div>
       </div>

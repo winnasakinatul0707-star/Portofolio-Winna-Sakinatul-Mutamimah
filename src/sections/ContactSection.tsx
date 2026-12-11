@@ -15,7 +15,7 @@ export const ContactSection: React.FC = () => {
       >
         <div className="pb-8 border-b border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-[15px]">
           <div>
-            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Nomor Telepon</p>
+            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Phone Number</p>
             <a
               href={PROFILE.whatsappUrl}
               target="_blank"
@@ -28,7 +28,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           <div>
-            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Alamat Email</p>
+            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Email Address</p>
             <a
               href={`mailto:${PROFILE.email}`}
               className="inline-flex items-center gap-1.5 text-white hover:text-[#FF9EB7] transition-colors break-all"
@@ -52,7 +52,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           <div>
-            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Domisili</p>
+            <p className="font-display text-sm text-[#FF9EB7] mb-1.5">Location</p>
             <p className="inline-flex items-center gap-1.5 text-[#FFE4EC]">
               <MapPin className="w-4 h-4 shrink-0 text-[#FF9EB7]" />
               <span>{PROFILE.location}</span>

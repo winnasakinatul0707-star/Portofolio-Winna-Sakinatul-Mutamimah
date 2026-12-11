@@ -41,9 +41,9 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
         <div>
           <div className="max-w-2xl mb-10">
             <h2 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115] text-balance leading-tight">
-              03. Sertifikasi, Pelatihan &amp;{' '}
+              03. Certifications, Training &amp;{' '}
               <em className="font-editorial italic font-semibold text-[#D42252]">
-                Pencapaian
+                Achievements
               </em>
             </h2>
           </div>
@@ -83,13 +83,13 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B3B45]">
                           {certPhotos.length > 0
-                            ? `Sertifikat (${certPhotos.length})`
-                            : 'Sertifikat'}
+                            ? `Certificates (${certPhotos.length})`
+                            : 'Certificate'}
                         </span>
                         {canEdit && (
                           <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#C81E4B] hover:text-[#2B1115] cursor-pointer whitespace-nowrap">
                             <ImagePlus className="w-3.5 h-3.5" />
-                            <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
+                            <span>{certPhotos.length > 0 ? 'Add' : 'Upload'}</span>
                             <input
                               type="file"
                               accept="image/*"
@@ -118,15 +118,15 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                               className="relative group rounded-xl overflow-hidden border border-[#F2C6D2] bg-[#FFF7F9] aspect-[16/10]"
                             >
                               <ProtectedImage
-                                src={photo.dataUrl}
-                                alt={`Sertifikat ${cert.name} ${idx + 1}`}
+                                src={withBaseUrl(photo.dataUrl)}
+                                alt={`Certificate ${cert.name} ${idx + 1}`}
                                 clickable
                                 onClick={() =>
                                   onOpenLightbox({
                                     title: cert.name,
                                     subtitle: `${cert.issuer} · ${cert.score || cert.year}`,
                                     type: 'image',
-                                    src: photo.dataUrl,
+                                    src: withBaseUrl(photo.dataUrl),
                                   })
                                 }
                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -136,7 +136,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                   type="button"
                                   onClick={() => onDeleteMedia(photo.id)}
                                   className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#C81E4B] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
-                                  aria-label="Hapus gambar sertifikat"
+                                  aria-label="Delete certificate image"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -149,10 +149,10 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                           <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#D98299] bg-[#FDE8EE]/75 hover:bg-[#FDE8EE] hover:border-[#C81E4B] p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
                             <ImagePlus className="w-6 h-6 text-[#C81E4B] mb-1.5 group-hover:scale-110 transition-transform" />
                             <span className="font-display text-sm font-semibold text-[#2B1115]">
-                              Unggah Gambar Sertifikat
+                              Upload Certificate Image
                             </span>
                             <span className="text-xs text-[#6B3B45] mt-0.5">
-                              Klik untuk memilih 1 atau beberapa gambar
+                              Click to select one or more images
                             </span>
                             <input
                               type="file"
@@ -181,7 +181,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           <div className="lg:col-span-5 space-y-6">
             <div>
               <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115] mb-2">
-                <em className="font-editorial italic font-semibold text-[#D42252]">Edu</em>cation &amp; Akademik
+                <em className="font-editorial italic font-semibold text-[#D42252]">Edu</em>cation &amp; Academics
               </h3>
               <p className="text-sm font-mono-tabular text-[#6B3B45] mb-4">
                 {PROFILE.education.period}
@@ -192,10 +192,10 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                 </p>
                 <p className="text-[15px] text-[#FFE4EC]">{PROFILE.education.university}</p>
                 <p className="font-mono-tabular text-[15px] font-semibold text-[#FFB3C6]">
-                  IPK {PROFILE.education.gpa} — {PROFILE.education.honors}
+                  GPA {PROFILE.education.gpa} — {PROFILE.education.honors}
                 </p>
                 <p className="pt-3 border-t border-white/15 text-sm md:text-[15px] text-[#FFE4EC] leading-relaxed">
-                  <strong className="font-semibold text-white">Tugas Akhir: </strong>
+                  <strong className="font-semibold text-white">Undergraduate Thesis: </strong>
                   {PROFILE.education.thesis}
                 </p>
               </div>
@@ -245,7 +245,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
 
               <div>
                 <h4 className="font-display text-sm font-bold uppercase tracking-wider text-[#9E1437] mb-3">
-                  Software &amp; Aplikasi yang Dikuasai
+                  Software &amp; Applications
                 </h4>
                 <div
                   className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2.5 select-none"
@@ -277,11 +277,11 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 className="font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-[#2B1115]">
-                Pelatihan Kompetensi
+                Competency Training
               </h3>
               {(canEdit || uploadedTrainingCount > 0) && (
                 <span className="font-mono-tabular text-xs text-[#B81440] font-semibold bg-[#FDE8EE] border border-[#F4B6C7] px-3 py-1 rounded-md">
-                  {uploadedTrainingCount}/{TRAININGS.length} Sertifikat Terlampir
+                  {uploadedTrainingCount}/{TRAININGS.length} Certificates Attached
                 </span>
               )}
             </div>
@@ -320,14 +320,14 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-display text-xs font-bold uppercase tracking-wider text-[#6B3B45]">
                             {maxSlots > 1
-                              ? `Sertifikat Pelatihan (${certPhotos.length}/${maxSlots})`
-                              : 'Sertifikat Pelatihan'}
+                              ? `Training Certificates (${certPhotos.length}/${maxSlots})`
+                              : 'Training Certificate'}
                           </span>
                           {canEdit &&
                             (maxSlots === 1 ? (
                               <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#C81E4B] hover:text-[#2B1115] cursor-pointer whitespace-nowrap">
                                 <ImagePlus className="w-3.5 h-3.5" />
-                                <span>{certPhoto ? 'Ganti' : 'Unggah'}</span>
+                                <span>{certPhoto ? 'Replace' : 'Upload'}</span>
                                 <input
                                   type="file"
                                   accept="image/*"
@@ -338,7 +338,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                       await onReplaceSlotFile(
                                         training.slotKey,
                                         file,
-                                        `Sertifikat ${training.title} — ${training.provider}`
+                                        `Certificate ${training.title} — ${training.provider}`
                                       );
                                       e.target.value = '';
                                     }
@@ -348,7 +348,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                             ) : (
                               <label className="inline-flex items-center gap-1 font-display text-xs font-semibold text-[#B81D43] hover:text-[#2B1410] cursor-pointer whitespace-nowrap">
                                 <ImagePlus className="w-3.5 h-3.5" />
-                                <span>{certPhotos.length > 0 ? 'Tambah' : 'Unggah'}</span>
+                                <span>{certPhotos.length > 0 ? 'Add' : 'Upload'}</span>
                                 <input
                                   type="file"
                                   accept="image/*"
@@ -359,7 +359,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                       await onUploadSlotFiles(
                                         training.slotKey,
                                         e.target.files,
-                                        `Sertifikat ${training.title} — ${training.provider}`
+                                        `Certificate ${training.title} — ${training.provider}`
                                       );
                                       e.target.value = '';
                                     }
@@ -373,15 +373,15 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                           certPhoto ? (
                             <div className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]">
                               <ProtectedImage
-                                src={certPhoto.dataUrl}
-                                alt={`Sertifikat ${training.title}`}
+                                src={withBaseUrl(certPhoto.dataUrl)}
+                                alt={`Certificate ${training.title}`}
                                 clickable
                                 onClick={() =>
                                   onOpenLightbox({
                                     title: training.title,
-                                    subtitle: `${training.provider} · Sertifikat Pelatihan ${training.year}`,
+                                    subtitle: `${training.provider} · Training Certificate ${training.year}`,
                                     type: 'image',
-                                    src: certPhoto.dataUrl,
+                                    src: withBaseUrl(certPhoto.dataUrl),
                                   })
                                 }
                                 className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -391,7 +391,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                   type="button"
                                   onClick={() => onDeleteMedia(certPhoto.id)}
                                   className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
-                                  aria-label="Hapus sertifikat pelatihan"
+                                  aria-label="Delete training certificate"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -402,7 +402,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                               <label className="aspect-[16/10] w-full rounded-xl border border-dashed border-[#BA7A88]/70 bg-[#F8E8EC]/65 hover:bg-[#F8E8EC] hover:border-[#B81D43] p-3 flex flex-col items-center justify-center text-center cursor-pointer transition-colors group">
                                 <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
                                 <span className="font-display text-xs font-semibold text-[#2B1410]">
-                                  Unggah Sertifikat
+                                  Upload Certificate
                                 </span>
                                 <input
                                   type="file"
@@ -414,7 +414,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                       await onReplaceSlotFile(
                                         training.slotKey,
                                         file,
-                                        `Sertifikat ${training.title} — ${training.provider}`
+                                        `Certificate ${training.title} — ${training.provider}`
                                       );
                                       e.target.value = '';
                                     }
@@ -431,15 +431,15 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                 className="relative group rounded-xl overflow-hidden border border-[#E5C7CC] bg-[#FDF8F6] aspect-[16/10]"
                               >
                                 <ProtectedImage
-                                  src={photo.dataUrl}
-                                  alt={`Sertifikat ${training.title} ${idx + 1}`}
+                                  src={withBaseUrl(photo.dataUrl)}
+                                  alt={`Certificate ${training.title} ${idx + 1}`}
                                   clickable
                                   onClick={() =>
                                     onOpenLightbox({
                                       title: training.title,
-                                      subtitle: `${training.provider} · Sertifikat #${idx + 1}`,
+                                      subtitle: `${training.provider} · Certificate #${idx + 1}`,
                                       type: 'image',
-                                      src: photo.dataUrl,
+                                      src: withBaseUrl(photo.dataUrl),
                                     })
                                   }
                                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
@@ -449,7 +449,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                     type="button"
                                     onClick={() => onDeleteMedia(photo.id)}
                                     className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded bg-[#B81D43] hover:bg-[#9E1437] text-white inline-flex items-center justify-center cursor-pointer shadow opacity-95 hover:opacity-100 transition-opacity"
-                                    aria-label="Hapus sertifikat pelatihan"
+                                    aria-label="Delete training certificate"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
@@ -468,7 +468,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                     >
                                       <ImagePlus className="w-5 h-5 text-[#B81D43] mb-1 group-hover:scale-110 transition-transform" />
                                       <span className="font-display text-xs font-semibold text-[#2B1410]">
-                                        Sertifikat {slotNumber}
+                                        Certificate {slotNumber}
                                       </span>
                                       <input
                                         type="file"
@@ -480,7 +480,7 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
                                             await onUploadSlotFiles(
                                               training.slotKey,
                                               e.target.files,
-                                              `Sertifikat ${training.title} — ${training.provider}`
+                                              `Certificate ${training.title} — ${training.provider}`
                                             );
                                             e.target.value = '';
                                           }
@@ -504,13 +504,13 @@ export const CredentialsSection: React.FC<CredentialsSectionProps> = ({
         <div className="pt-10 border-t border-[#F2C6D2]">
           <div className="max-w-2xl mb-8">
             <h3 className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-[#2B1115]">
-              Pencapaian &amp;{' '}
+              Achievements &amp;{' '}
               <em className="font-editorial italic font-semibold text-[#D42252]">
-                Prestasi
+                Honors
               </em>
             </h3>
             <p className="text-[15px] text-[#6B3B45] mt-2 leading-relaxed">
-              Rekam jejak pencapaian akademik, publikasi ilmiah, serta penghargaan kepemimpinan organisasi dan kompetisi nasional.
+              Track record of academic achievements, scientific publications, organizational leadership awards, and national competition honors.
             </p>
           </div>
 
