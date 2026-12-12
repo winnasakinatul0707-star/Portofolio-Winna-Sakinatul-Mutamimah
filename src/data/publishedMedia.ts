@@ -315,6 +315,14 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
     "uploadedAt": 1796162023143
   },
   {
+  "id":"org_ldk_ukdm_rapat_google_meet",
+  "slotKey":"org_ldk_ukdm",
+  "dataUrl":"/portfolio-media/org_ldk_ukdm_rapat_google_meet.jpg",
+  "keterangan":"Rapat Google Meet LDK UKDM UPI Kampus Cibiru",
+  "namafile":"org_ldk_ukdm_rapat_google_meet.jpg",
+  "uploadedAt":1797100000001
+},
+  {
     "id": "org_gen_salima_1796162093085_0",
     "slotKey": "org_gen_salima",
     "dataUrl": "/portfolio-media/org_gen_salima_1796162093085_0.jpg",
