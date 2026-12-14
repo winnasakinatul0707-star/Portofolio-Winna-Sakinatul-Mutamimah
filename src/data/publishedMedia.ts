@@ -761,5 +761,13 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
     "caption": "project_pai_mentoring_1796962286882_0.png",
     "fileName": "project_pai_mentoring_1796962286882_0.png",
     "uploadedAt": 1796962286882
+  }, 
+    {
+    "id":"project_pai_mentoring_1796962300000_1",
+    "slotKey":"project_pai_mentoring",
+    "dataUrl":"/portfolio-media/tor-pai-1.jpg",
+    "keterangan":"TOR PAI Tutorial Mentoring",
+    "namafile":"tor-pai-1.jpg",
+    "uploadedAt":1796962300000
   }
 ];
