@@ -722,6 +722,14 @@ export const PUBLISHED_MEDIA: StoredMediaItem[] = [
     "fileName": "project_digital_learning_systems_1796961960694_0.png",
     "uploadedAt": 1796961960694
   },
+    {
+    "id":"project_digital_learning_systems_1796970000000_9",
+    "slotKey":"project_digital_learning_systems",
+    "dataUrl":"/portfolio-media/panduan-praktikum-online-1.jpg",
+    "keterangan":"Panduan Praktikum Online",
+    "namafile":"panduan-praktikum-online-1.jpg",
+    "uploadedAt":1796970000000
+  },
   {
     "id": "project_pai_mentoring_1796962194344_0",
     "slotKey": "project_pai_mentoring",
